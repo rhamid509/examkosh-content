@@ -116,6 +116,13 @@ def read(path):
     if text(negative_raw) and negative is None:
         errors.append("প্রশ্নপত্র শিট: \"প্রতি ভুলে কাটা নম্বর\" শুধু সংখ্যা (যেমন ০.৫০), কাটা না হলে ০, না জানলে ফাঁকা।")
     set_name = text(field("সেটের নাম")) or None
+    if exam == "bank":
+        # The app files bank papers under these three groups; any other value would hide the paper.
+        groups = {"সরকারি": "gov", "gov": "gov", "বেসরকারি": "private", "private": "private",
+                  "IT ও সহায়ক": "support", "আইটি ও সহায়ক": "support", "support": "support", "IT": "support"}
+        set_name = groups.get((set_name or "").strip())
+        if set_name is None:
+            errors.append("প্রশ্নপত্র শিট: ব্যাংকের প্রশ্নপত্রে \"সেটের নাম\" ঘরে সরকারি, বেসরকারি অথবা IT ও সহায়ক লিখুন।")
 
     # The questions.
     by_label, by_id = taxonomy()
@@ -146,6 +153,9 @@ def read(path):
         options = [get(i) for i in option_cols if i is not None]
         if not stem and not any(options):
             continue  # an empty row
+        if stem == "‘সন্ধি’ শব্দের অর্থ কী?" and options[:4] == ["মিলন", "বিচ্ছেদ", "পরিবর্তন", "লোপ"]:
+            notes.append("২ নম্বর সারির উদাহরণ প্রশ্নটা মোছা হয়নি, তাই সেটা বাদ দেওয়া হয়েছে।")
+            continue  # the template's example row, left in by mistake
         where = f"সারি {bn(r)}"
         order = number(get(cols["order"])) if cols["order"] is not None and get(cols["order"]) else len(questions) + 1
         if not isinstance(order, int) or order < 1:

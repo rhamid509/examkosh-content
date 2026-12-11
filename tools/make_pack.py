@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 REPO = os.environ.get("GITHUB_REPOSITORY", "rhamid509/examkosh-content")  # set by GitHub Actions
-MIN_APP_VERSION = 1
+MIN_APP_VERSION = 3  # packs carry bank papers and sheet fields only app 3+ reads
 
 
 def main(version, key):
@@ -53,6 +53,14 @@ def main(version, key):
     pack = DIST / f"pack-{version}.json.gz"
     pack.write_bytes(gzip.compress(body.encode("utf-8"), mtime=0))
     sig = subprocess.run(["openssl", "dgst", "-sha256", "-sign", key, str(pack)], check=True, capture_output=True).stdout
+    # Phones refuse a pack the app's key does not verify; catch a wrong signing key here, before anything is published.
+    sig_file = DIST / f"pack-{version}.sig"
+    sig_file.write_bytes(sig)
+    check = subprocess.run(["openssl", "dgst", "-sha256", "-verify", str(ROOT / "tools" / "app_public_key.pem"),
+                            "-signature", str(sig_file), str(pack)], capture_output=True, text=True)
+    sig_file.unlink()
+    if check.returncode != 0:
+        sys.exit("the signing key does not match the app's public key (tools/app_public_key.pem); nothing published")
     manifest = {
         "version": version, "min_app_version": MIN_APP_VERSION,
         "url": f"https://github.com/{REPO}/releases/download/pack-{version}/pack-{version}.json.gz",
