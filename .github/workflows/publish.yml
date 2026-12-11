@@ -1,0 +1,75 @@
+# Upload a filled spreadsheet into inbox/ and this runs by itself: it checks the questions, saves the paper in papers/,
+# builds a signed pack of every added paper and publishes it as the latest release. Phones pick it up within a day.
+# If something is wrong, nothing is published and an issue lists every problem in Bangla.
+# "Run workflow" on the Actions tab rebuilds and republishes the pack from papers/ without a new upload.
+name: প্রশ্নপত্র প্রকাশ
+
+on:
+  push:
+    branches: [main]
+    paths: ["inbox/*.xlsx"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - run: pip install openpyxl==3.1.5
+
+      - name: Check and import the spreadsheets
+        id: import
+        run: python tools/sheet_import.py --run
+
+      # Save the paper first: if publishing fails, "Run workflow" can publish it again from papers/.
+      - name: Save
+        run: |
+          git config user.name "examkosh-bot"
+          git config user.email "examkosh-bot@users.noreply.github.com"
+          git add -A papers inbox
+          git diff --cached --quiet || git commit -m "প্রশ্নপত্র যোগ: $(date -u +%Y-%m-%d)"
+          git push
+
+      - name: Report problems
+        if: steps.import.outputs.failed == 'true'
+        run: gh issue create --title "প্রশ্নপত্রে ভুল আছে, প্রকাশ হয়নি" --body-file report.md
+
+      - name: Build and sign the pack
+        if: steps.import.outputs.published == 'true' || github.event_name == 'workflow_dispatch'
+        id: pack
+        env:
+          PACK_SIGNING_KEY: ${{ secrets.PACK_SIGNING_KEY }}
+        run: |
+          if [ -z "$PACK_SIGNING_KEY" ]; then echo "PACK_SIGNING_KEY secret is missing"; exit 1; fi
+          # Nothing added yet: there is nothing to publish (an empty pack would only bump the version).
+          if ! ls papers/*/*.json >/dev/null 2>&1; then echo "no papers yet"; exit 0; fi
+          printf '%s\n' "$PACK_SIGNING_KEY" > "$RUNNER_TEMP/key.pem"
+          last=$(gh release list --limit 200 --json tagName --jq '[.[].tagName | select(startswith("pack-")) | ltrimstr("pack-") | tonumber] | max // 0')
+          next=$((last + 1))
+          python tools/make_pack.py "$next" "$RUNNER_TEMP/key.pem"
+          rm -f "$RUNNER_TEMP/key.pem"
+          echo "version=$next" >> "$GITHUB_OUTPUT"
+
+      - name: Publish
+        if: steps.pack.outputs.version != ''
+        run: |
+          v=${{ steps.pack.outputs.version }}
+          gh release create "pack-$v" "dist/pack-$v.json.gz" dist/manifest.json --latest \
+            --title "Question bank $v" --notes-file report.md
+          n=$(gh issue create --title "প্রকাশ হয়েছে: প্রশ্নব্যাংক $v" --body-file report.md)
+          gh issue close "$n" --comment "ফোনগুলো Wi-Fi পেলে এক দিনের মধ্যে নতুন প্রশ্ন পেয়ে যাবে।"
