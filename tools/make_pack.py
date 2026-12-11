@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 REPO = os.environ.get("GITHUB_REPOSITORY", "rhamid509/examkosh-content")  # set by GitHub Actions
-MIN_APP_VERSION = 3  # packs carry bank papers and sheet fields only app 3+ reads
+MIN_APP_VERSION = 2  # the Play release that first reads bank papers and the fifth option is versionCode 2
 
 
 def main(version, key):
