@@ -36,7 +36,7 @@ def main(version, key):
             continue
         papers.append({
             "id": p["id"], "exam": p["exam"], "title": p["title"], "year": p["year"], "date": p.get("date"),
-            "setName": p.get("set"), "questionCount": len(rows), "minutes": p.get("minutes") or 0,
+            "setName": p.get("set"), "questionCount": len(rows), "minutes": round((p.get("minutes") or 0) * len(rows) / (p.get("question_count") or len(rows))),
             "marksPerQuestion": p.get("marks_per_question") or 1,
             "negativePerWrong": -1 if p.get("negative_per_wrong") is None else p["negative_per_wrong"],
         })
@@ -46,7 +46,7 @@ def main(version, key):
                 "id": q["id"], "paperId": p["id"], "ord": q["order"], "subjectId": q["subject"], "topicId": q["topic"],
                 "stem": q["stem"], "optionA": o[0], "optionB": o[1], "optionC": o[2], "optionD": o[3], "optionE": o[4] if len(o) > 4 else "",
                 "answer": q["answer"], "explanation": q.get("explanation", ""), "related": "\n".join(q.get("related", [])),
-                "sources": "", "tags": ",".join(q.get("tags", [])), "rev": q.get("rev", 1),
+                "sources": "\n".join(s["title"] for s in q.get("sources", [])), "tags": ",".join(q.get("tags", [])), "rev": q.get("rev", 1),
             })
     body = json.dumps({"version": version, "topics": topics, "papers": papers, "questions": questions}, ensure_ascii=False)
     DIST.mkdir(exist_ok=True)
