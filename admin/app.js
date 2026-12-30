@@ -5,7 +5,7 @@ const SETS = {gov: 'সরকারি', private: 'বেসরকারি', su
 const LETTERS = ['ক', 'খ', 'গ', 'ঘ', 'ঙ'];
 const PER = 50;
 const S = {token: '', papers: [], rows: [], pending: {edits: {}, papers: {}}, history: [], tax: null,
-  cache: {}, filter: {}, page: 0, sel: new Set(), exam: 'bcs', paper: '', skipped: new Set()};
+  cache: {}, filter: {}, page: 0, sel: new Set(), picking: false, more: false, exam: 'bcs', paper: '', skipped: new Set()};
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -161,15 +161,21 @@ async function publish() {
 const buildPack = () => gh(CFG.pub, '/actions/workflows/publish.yml/dispatches', {method: 'POST', body: {ref: CFG.branch}});
 
 /* ---------- screens ---------- */
-const NAV = [['dash', 'ড্যাশবোর্ড'], ['list', 'প্রশ্ন'], ['papers', 'প্রশ্নপত্র'], ['verify', 'যাচাই মোড'], ['publish', 'প্রকাশ'], ['history', 'ইতিহাস']];
+const TABS = [['list', 'প্রশ্ন'], ['verify', 'যাচাই'], ['publish', 'প্রকাশ']];
 const route = () => location.hash.slice(1).split('/').map(decodeURIComponent);
 const go = (h) => { if (location.hash === '#' + h) render(); else location.hash = h; };
 function drawNav() {
   const nav = $('nav'); if (!nav) return;
-  const at = route()[0] || 'dash', n = Object.keys(S.pending.edits).length;
-  nav.innerHTML = `<div class="brand"><img src="logo.png" alt="">ExamKosh</div>` + NAV.map(([k, t]) =>
-    `<a href="#${k}" class="${at === k || (at === 'edit' && k === 'list') ? 'on' : ''}"><span>${t}</span>${k === 'publish' && n ? `<span>${bn(n)}</span>` : ''}</a>`).join('') +
-    `<span class="sp"></span><a data-act="logout">বের হন</a>`;
+  const at = route()[0] || 'list', n = Object.keys(S.pending.edits).length;
+  const tab = at === 'edit' || at === 'pick' ? 'list' : at === 'history' ? 'publish' : at;
+  const item = (act, v, t) => `<a data-act="${act}" data-v="${v}">${t}</a>`;
+  nav.innerHTML = `<div class="brand"><img src="logo.png" alt="">ExamKosh</div>
+    <div class="tabs">${TABS.map(([k, t]) => `<a href="#${k}" class="${tab === k ? 'on' : ''}">${t}${k === 'publish' && n ? ` · ${bn(n)}` : ''}</a>`).join('')}</div>
+    <div class="more"><button class="dots" data-act="menu" aria-label="আরও অপশন">⋯</button><div id="menu">
+      ${item('page', 'dash', 'সারাংশ')}${item('page', 'papers', 'সব প্রশ্নপত্র')}${item('page', 'newpaper', 'নতুন প্রশ্নপত্র')}${item('page', 'history', 'ইতিহাস')}<hr>
+      ${item('quick', 'nosource', 'সূত্র নেই এমন প্রশ্ন')}${item('quick', 'cancelled', 'বাতিল প্রশ্ন')}${item('quick', 'changed', 'বদলানো প্রশ্ন')}${item('quick', 'dup', 'একই প্রশ্ন একাধিকবার')}
+      ${item('morefilters', '', 'বছর ও বিষয় দিয়ে বাছাই')}${item('picking', '', 'একসাথে অনেক বাছাই')}<hr>
+      ${item('excel', '', 'এক্সেল আপলোড')}${item('rebuild', '', 'প্যাক আবার বানান')}${item('logout', '', 'বের হন')}</div></div>`;
 }
 const head = (title, extra = '') => `<header><h1>${title}</h1>${extra}</header>`;
 function pills(r) {
@@ -196,6 +202,7 @@ function filtered() {
   let rows = allRows();
   const text = (f.text || '').trim().toLowerCase();
   if (text) rows = rows.filter((r) => (r[R.id] + ' ' + r[R.stem] + ' ' + r[R.answer]).toLowerCase().includes(text));
+  if (f.paper) rows = rows.filter((r) => r[R.paper] === f.paper).sort((a, b) => a[R.order] - b[R.order]);
   if (f.exam) rows = rows.filter((r) => papers.get(r[R.paper])?.exam === f.exam);
   if (f.year) rows = rows.filter((r) => String(papers.get(r[R.paper])?.year) === f.year);
   if (f.subject) rows = rows.filter((r) => r[R.subject] === f.subject);
@@ -214,29 +221,33 @@ const options = (pairs, value, first) => (first ? `<option value="">${first}</op
   pairs.map(([v, t]) => `<option value="${esc(v)}" ${String(v) === String(value) ? 'selected' : ''}>${esc(t)}</option>`).join('');
 const topicsOf = (sid) => S.tax.subjects.find((s) => s.id === sid)?.topics || [];
 function listBody() {
-  const rows = filtered(), pages = Math.max(1, Math.ceil(rows.length / PER));
-  S.page = Math.min(S.page, pages - 1);
+  const rows = filtered(), shown = rows.slice(0, (S.page + 1) * PER);
   const papers = new Map(allPapers().map((p) => [p.id, p]));
-  const bulk = S.sel.size ? `<div class="line row" style="background:#EEF1FE"><b class="grow">${bn(S.sel.size)}টি বাছাই করা</b>
+  const bulk = S.picking ? `<div class="line row" style="background:#EEF1FE"><b class="grow">${bn(S.sel.size)}টি বাছাই করা</b>
     <button class="o" data-act="bulk" data-v="disputed+">অমীমাংসিত চিহ্ন দিন</button><button class="o" data-act="bulk" data-v="disputed-">চিহ্ন সরান</button>
-    <button class="o" data-act="bulk" data-v="cancelled+">বাতিল করুন</button><button class="o" data-act="bulk" data-v="topic">অধ্যায় বদলান</button></div>` : '';
-  return `<div class="card">${bulk}${rows.slice(S.page * PER, (S.page + 1) * PER).map((r) => `<div class="line">
-    <input type="checkbox" data-sel="${esc(r[R.id])}" ${S.sel.has(r[R.id]) ? 'checked' : ''}>
-    <div class="grow"><div class="q">${esc(r[R.stem])}</div><div class="ok">✓ ${esc(r[R.answer])}</div><div class="mut">${esc(papers.get(r[R.paper])?.title)} · ${esc(subjectTitle(r[R.subject]))}</div></div>
-    <div>${pills(r)}</div><button class="o" data-act="edit" data-v="${esc(r[R.id])}">সম্পাদনা</button></div>`).join('') || '<div class="pad mut">কিছু পাওয়া যায়নি</div>'}</div>
-    <div class="row"><span class="mut grow">${num(rows.length)}টি · পাতা ${num(S.page + 1)}/${num(pages)}</span>
-    <button class="o" data-act="page" data-v="-1" ${S.page ? '' : 'disabled'}>‹ আগের</button><button class="o" data-act="page" data-v="1" ${S.page < pages - 1 ? '' : 'disabled'}>পরের ›</button></div>`;
+    <button class="o" data-act="bulk" data-v="cancelled+">বাতিল করুন</button><button class="o" data-act="bulk" data-v="topic">অধ্যায় বদলান</button><button class="o" data-act="picking">বন্ধ</button></div>` : '';
+  const line = (r) => {
+    const inner = `<div class="grow"><div class="q">${esc(r[R.stem])}</div><div class="mut"><span class="ok">✓ ${esc(r[R.answer])}</span> · ${esc(papers.get(r[R.paper])?.title)}</div></div>
+      ${S.pending.edits[r[R.id]] ? '<span class="pill g">বদলানো</span>' : ''}${has(r, 'cancelled') ? '<span class="pill r">বাতিল</span>' : ''}${has(r, 'disputed') ? '<span class="dot" title="অমীমাংসিত"></span>' : ''}`;
+    return S.picking ? `<label class="line"><input type="checkbox" data-sel="${esc(r[R.id])}" ${S.sel.has(r[R.id]) ? 'checked' : ''}>${inner}</label>`
+      : `<a class="line" data-act="edit" data-v="${esc(r[R.id])}">${inner}<span class="arrow">›</span></a>`;
+  };
+  return `<div class="card">${bulk}${shown.map(line).join('') || '<div class="pad mut">কিছু পাওয়া যায়নি</div>'}</div>
+    <div class="center">${shown.length < rows.length ? `<button class="o" data-act="showmore">আরও দেখুন</button>` : ''}</div><div class="center mut">${num(rows.length)}টির মধ্যে ${num(shown.length)}টি</div>`;
 }
 function list() {
   const f = S.filter, years = [...new Set(allPapers().map((p) => p.year))].sort((a, b) => b - a);
-  const tags = [['', 'সব'], ['disputed', 'অমীমাংসিত'], ['nosource', 'সূত্র নেই'], ['changed', 'বদলানো'], ['cancelled', 'বাতিল'], ['dup', 'একই প্রশ্ন একাধিকবার']];
-  return head('প্রশ্ন', '<button class="o" data-act="excel">এক্সেল আপলোড</button><button data-act="new">+ নতুন প্রশ্ন</button>') +
-    `<div class="row filters" style="margin-bottom:10px"><input class="grow" data-f="text" value="${esc(f.text)}" placeholder="শব্দ বা আইডি দিয়ে খুঁজুন">
+  const papers = allPapers().filter((p) => !f.exam || p.exam === f.exam).sort((a, b) => b.year - a.year || a.title.localeCompare(b.title, 'bn'));
+  const disputed = allRows().filter((r) => has(r, 'disputed')).length;
+  const extra = {nosource: 'সূত্র নেই', cancelled: 'বাতিল', changed: 'বদলানো', dup: 'একই প্রশ্ন একাধিকবার'}[f.tag];
+  const chip = (k, t) => `<a class="chip ${(f.tag || '') === k ? 'on' : ''}" data-act="tag" data-v="${k}">${t}</a>`;
+  return `<div class="search"><input data-f="text" value="${esc(f.text)}" placeholder="প্রশ্ন বা আইডি লিখে খুঁজুন"><button data-act="new">+ নতুন</button></div>
+    <div class="row filters" style="margin-bottom:14px">${chip('', 'সব')}${chip('disputed', `অমীমাংসিত ${num(disputed)}`)}${extra ? chip(f.tag, extra) : ''}<span class="grow"></span>
     <select data-f="exam">${options(Object.entries(EXAMS), f.exam, 'সব পরীক্ষা')}</select>
-    <select data-f="year">${options(years.map((y) => [y, bn(y)]), f.year, 'সব বছর')}</select>
+    <select data-f="paper">${options(papers.map((p) => [p.id, p.title]), f.paper, 'সব প্রশ্নপত্র')}</select>
+    ${S.more ? `<select data-f="year">${options(years.map((y) => [y, bn(y)]), f.year, 'সব বছর')}</select>
     <select data-f="subject">${options(S.tax.subjects.map((s) => [s.id, s.title]), f.subject, 'সব বিষয়')}</select>
-    <select data-f="topic">${options(topicsOf(f.subject), f.topic, 'সব অধ্যায়')}</select></div>
-    <div class="row" style="margin-bottom:12px">${tags.map(([k, t]) => `<a class="pill ${(f.tag || '') === k ? 'sel b' : ''}" data-act="tag" data-v="${k}">${t}</a>`).join('')}</div>
+    <select data-f="topic">${options(topicsOf(f.subject), f.topic, 'সব অধ্যায়')}</select>` : ''}</div>
     <div id="results">${listBody()}</div>`;
 }
 
@@ -273,21 +284,23 @@ async function edit(id, pidForNew) {
 }
 function editForm() {
   const {q, pid, isNew} = E, p = paperMeta(pid);
-  return head(isNew ? 'নতুন প্রশ্ন' : 'প্রশ্ন সম্পাদনা', `<button class="o" data-act="back">‹ ফিরে যান</button><button data-act="save">সংরক্ষণ</button>${isNew ? '<button class="o" data-act="savenew">সংরক্ষণ করে আরেকটি</button>' : '<button class="o" data-act="savenext">সংরক্ষণ করে পরেরটি</button>'}`) +
-    `<div class="two"><div class="card pad"><div class="mut">${esc(p.title)} · ${esc(q.id)}</div>
-    <div class="row"><label>ক্রম <input type="number" id="order" min="1" value="${esc(q.order)}" style="width:90px"></label>
-      <select id="subject">${options(S.tax.subjects.map((s) => [s.id, s.title]), q.subject)}</select><select id="topic">${options(topicsOf(q.subject), q.topic)}</select></div>
-    <div class="lb">প্রশ্ন</div><textarea id="stem" class="q" rows="2">${esc(q.stem)}</textarea>
-    <div class="lb">অপশন <span class="mut">বৃত্তে চাপ দিয়ে সঠিক উত্তর বাছুন</span></div>
-    ${q.options.map((o, i) => `<div class="opt ${i === q.answer ? 'right' : ''}"><input type="radio" name="ans" value="${i}" ${i === q.answer ? 'checked' : ''}><b>${LETTERS[i]}</b><input type="text" data-o="${i}" value="${esc(o)}"></div>`).join('')}
-    <button class="o" data-act="fifth">${q.options.length === 4 ? '+ ৫ম অপশন' : '৫ম অপশন সরান'}</button>
+  return `<div class="narrow"><div class="row" style="margin-bottom:12px"><a class="mut" data-act="back">‹ ফিরে যান</a><span class="grow"></span><span class="mut">${esc(p.title)}</span></div>
+    <div class="card pad"><div class="lb" style="margin-top:0">প্রশ্ন</div><textarea id="stem" class="q" rows="2">${esc(q.stem)}</textarea>
+    <div class="lb">অপশন লিখুন, সঠিক উত্তরের অক্ষরে চাপ দিন</div>
+    ${q.options.map((o, i) => `<div class="opt ${i === q.answer ? 'right' : ''}"><label><input type="radio" name="ans" value="${i}" ${i === q.answer ? 'checked' : ''}><i>${LETTERS[i]}</i></label><input type="text" data-o="${i}" value="${esc(o)}"></div>`).join('')}
     <div class="lb">ব্যাখ্যা</div><textarea id="explanation" rows="4">${esc(q.explanation)}</textarea>
-    <div class="lb">আরও জানুন <span class="mut">প্রতি লাইনে একটি তথ্য</span></div><textarea id="related" rows="4">${esc((q.related || []).join('\n'))}</textarea>
-    <div class="lb">সূত্র <span class="mut">প্রতি লাইনে: নাম | লিংক</span></div><textarea id="sources" rows="2">${esc(sourceText(q))}</textarea>
-    <div class="row" style="margin-top:12px"><label class="row"><input type="checkbox" id="disputed" ${(q.tags || []).includes('disputed') ? 'checked' : ''}> অমীমাংসিত</label>
-      <label class="row"><input type="checkbox" id="cancelled" ${(q.tags || []).includes('cancelled') ? 'checked' : ''}> বাতিল প্রশ্ন</label><span class="sp"></span>
-      ${isNew ? '' : '<button class="o red" data-act="delete">মুছে ফেলুন</button>'}</div></div>
-    <div><div class="card pad"><b>স্বয়ংক্রিয় পরীক্ষা</b><div id="checks"></div></div></div></div>`;
+    <label class="row" style="margin-top:14px"><input type="checkbox" id="disputed" ${(q.tags || []).includes('disputed') ? 'checked' : ''}> অমীমাংসিত</label>
+    <details ${isNew ? 'open' : ''}><summary>আরও (বিষয়, অধ্যায়, সূত্র, আরও জানুন, ক্রম, বাতিল)</summary>
+      <div class="row" style="margin-top:10px"><select id="subject">${options(S.tax.subjects.map((s) => [s.id, s.title]), q.subject)}</select><select id="topic">${options(topicsOf(q.subject), q.topic)}</select>
+      <label>ক্রম <input type="number" id="order" min="1" value="${esc(q.order)}" style="width:100px"></label></div>
+      <button class="o" style="margin-top:12px" data-act="fifth">${q.options.length === 4 ? '+ ৫ম অপশন' : '৫ম অপশন সরান'}</button>
+      <div class="lb">আরও জানুন <span class="mut">প্রতি লাইনে একটি তথ্য</span></div><textarea id="related" rows="3">${esc((q.related || []).join('\n'))}</textarea>
+      <div class="lb">সূত্র <span class="mut">প্রতি লাইনে: নাম | লিংক</span></div><textarea id="sources" rows="2">${esc(sourceText(q))}</textarea>
+      <div class="row" style="margin-top:12px"><label class="row"><input type="checkbox" id="cancelled" ${(q.tags || []).includes('cancelled') ? 'checked' : ''}> বাতিল প্রশ্ন</label><span class="grow"></span>
+      ${isNew ? '' : '<button class="o red" data-act="delete">মুছে ফেলুন</button>'}</div><div class="mut" style="margin-top:8px">${esc(q.id)}</div></details>
+    <div id="checks" style="margin:14px 0"></div>
+    <button class="wide" data-act="save">সংরক্ষণ করুন</button>
+    <div class="center" style="margin-bottom:0"><button class="o" data-act="${isNew ? 'savenew' : 'savenext'}">সংরক্ষণ করে ${isNew ? 'আরেকটি' : 'পরেরটি'}</button></div></div></div>`;
 }
 function readForm() {
   const q = clone(E.q);
@@ -342,14 +355,15 @@ async function verifyScreen() {
   const found = await loadQuestion(row[R.id]);
   E = {...found, isNew: false};
   const q = E.q;
-  return head('যাচাই মোড', `<span class="mut">বাকি ${num(queue.length)}টি</span>`) +
-    `<div class="card pad" style="max-width:760px"><div class="mut">${esc(paperMeta(E.pid).title)} · ${esc(subjectTitle(q.subject))}</div>
-    <div class="q big" style="margin:10px 0 14px">${esc(q.stem)}</div>
-    ${q.options.map((o, i) => `<button class="pick ${i === q.answer ? 'right' : ''}" data-act="choose" data-v="${i}">${LETTERS[i]}. ${esc(o)}${i === q.answer ? ' ✓' : ''}</button>`).join('')}
-    <div class="lb">ব্যাখ্যা</div><textarea id="vexp" rows="5">${esc(q.explanation)}</textarea>
-    <div class="mut">উত্তর বদলাতে সঠিক অপশনে চাপুন, দরকার হলে ব্যাখ্যাও ঠিক করুন।</div>
-    <div class="row" style="margin-top:14px"><button data-act="vok">এই উত্তর ঠিক, পরেরটি</button><button class="o" data-act="vskip">পরে দেখব</button>
-    <button class="o" data-act="edit" data-v="${esc(q.id)}">পুরো সম্পাদনা</button></div></div>`;
+  const total = allRows().filter((r) => has(r, 'disputed')).length;
+  return `<div class="narrow"><b>বাকি ${num(queue.length)}টি</b><div class="bar"><div style="width:${S.skipped.size * 100 / Math.max(1, total)}%"></div></div>` +
+    `<div class="card pad"><div class="mut">${esc(paperMeta(E.pid).title)} · ${esc(subjectTitle(q.subject))}</div>
+    <div class="q big" style="margin:8px 0">${esc(q.stem)}</div>
+    ${q.options.map((o, i) => `<button class="opt pick ${i === q.answer ? 'right' : ''}" data-act="choose" data-v="${i}"><i>${LETTERS[i]}</i><span>${esc(o)}</span></button>`).join('')}
+    <div class="lb">ব্যাখ্যা</div><textarea id="vexp" rows="4">${esc(q.explanation)}</textarea>
+    <div class="mut">উত্তর বদলাতে সঠিক অপশনে চাপুন, দরকার হলে ব্যাখ্যাও ঠিক করুন।</div></div>
+    <div class="row"><button class="o" data-act="vskip">পরে দেখব</button><button class="o" data-act="edit" data-v="${esc(q.id)}">সম্পাদনা</button>
+    <button class="green grow" data-act="vok">✓ উত্তর ঠিক আছে, পরেরটি</button></div></div>`;
 }
 
 function diff(c) {
@@ -369,11 +383,12 @@ function diff(c) {
 const changeLine = (id, c, button, note) => `<div class="line"><div class="grow"><div class="q">${esc((c.after || c.before).stem)}</div>${diff(c)}<div class="mut">${when(c.at)}${note || ''}</div></div>${button}</div>`;
 function publishScreen() {
   const edits = Object.entries(S.pending.edits), n = edits.length, np = Object.keys(S.pending.papers).length;
-  return head('প্রকাশের আগে দেখে নিন', `<button data-act="publish" ${n || np ? '' : 'disabled'}>${bn(n)}টি বদল প্রকাশ করুন</button>`) +
-    `<div class="card">${edits.map(([id, c]) => changeLine(id, c, `<button class="o" data-act="drop" data-v="${esc(id)}">ফেলে দিন</button>`)).join('')}
-    ${Object.values(S.pending.papers).map((p) => `<div class="line"><div class="grow">প্রশ্নপত্র: <b>${esc(p.title)}</b></div></div>`).join('')}
-    ${n || np ? '' : '<div class="pad mut">প্রকাশের অপেক্ষায় কিছু নেই</div>'}</div>
-    <div class="mut">প্রকাশের কয়েক মিনিট পর প্যাক তৈরি হয়। ফোনে Wi-Fi থাকলে অ্যাপ দিনে একবার আপডেট নেয়।</div>`;
+  return `<div class="narrow"><div class="card pad row"><div class="grow"><h1>${n || np ? `${bn(n)}টি বদল তৈরি` : 'সব প্রকাশ করা আছে'}</h1>
+      <div class="mut">প্রকাশ করলে ব্যবহারকারীর অ্যাপে যাবে (Wi-Fi পেলে, দিনে একবার)</div></div><button data-act="publish" ${n || np ? '' : 'disabled'}>প্রকাশ করুন</button></div>
+    ${n || np ? `<div class="card">${edits.map(([id, c]) => changeLine(id, c, `<button class="o" data-act="drop" data-v="${esc(id)}">ফেরত নিন</button>`)).join('')}
+    ${Object.values(S.pending.papers).map((p) => `<div class="line"><div class="grow">প্রশ্নপত্র: <b>${esc(p.title)}</b></div></div>`).join('')}</div>` : ''}
+    ${S.history.length ? `<div class="lb">আগে প্রকাশিত</div><div class="card">${S.history.slice(0, 5).map((c, i) => changeLine(c.id, c, `<button class="o" data-act="undo" data-v="${i}">আগেরটায় ফেরান</button>`)).join('')}
+    <a class="line" data-act="page" data-v="history"><div class="grow">পুরো ইতিহাস</div><span class="arrow">›</span></a></div>` : ''}</div>`;
 }
 function historyScreen() {
   return head('ইতিহাস') + `<div class="card">${S.history.slice(0, 200).map((c, i) => changeLine(c.id, c, `<button class="o" data-act="undo" data-v="${i}">আগেরটায় ফেরান</button>`, ' · প্রকাশিত')).join('') || '<div class="pad mut">এখনো কিছু প্রকাশ হয়নি</div>'}</div>`;
@@ -483,11 +498,11 @@ async function start() {
 let drawing = 0;
 async function render() {
   const main = $('main'); if (!main) return;
-  const [at = 'dash', a, b] = route(), ticket = ++drawing;
+  const [at = 'list', a, b] = route(), ticket = ++drawing;
   drawNav();
   let html;
   if (!S.papers.length) html = setupScreen();
-  else if (at === 'list') html = list();
+  else if (at === 'dash') html = dash();
   else if (at === 'papers') html = papersScreen();
   else if (at === 'edit') html = await edit(a, b);
   else if (at === 'verify') html = await verifyScreen();
@@ -495,7 +510,7 @@ async function render() {
   else if (at === 'history') html = historyScreen();
   else if (at === 'newpaper') html = newPaperForm(a && paperMeta(a));
   else if (at === 'pick') html = pickPaper();
-  else html = dash();
+  else html = list();
   if (ticket !== drawing) return;
   main.innerHTML = html;
   checks();
@@ -503,9 +518,14 @@ async function render() {
 
 const ACT = {
   logout() { localStorage.removeItem('examkosh-token'); location.hash = ''; location.reload(); },
-  quick(v) { S.filter = v === 'all' ? {} : {tag: v}; S.page = 0; S.sel.clear(); go('list'); },
+  quick(v) { closeMenu(); S.filter = v === 'all' ? {} : {tag: v}; S.page = 0; S.sel.clear(); go('list'); },
   tag(v) { S.filter.tag = v; S.page = 0; S.sel.clear(); render(); },
-  page(v) { S.page += Number(v); $('#results').innerHTML = listBody(); window.scrollTo(0, 0); },
+  page(v) { closeMenu(); go(v); },
+  showmore() { S.page++; $('#results').innerHTML = listBody(); },
+  menu() { $('#menu').classList.toggle('open'); },
+  morefilters() { closeMenu(); S.more = !S.more; if (!S.more) { delete S.filter.year; delete S.filter.subject; delete S.filter.topic; } go('list'); },
+  picking() { closeMenu(); S.picking = !S.picking; S.sel.clear(); go('list'); },
+
   edit(v) { go('edit/' + encodeURIComponent(v)); },
   new() { go('pick'); },
   addpaper(v) { go('edit/new/' + encodeURIComponent(v)); },
@@ -539,21 +559,22 @@ const ACT = {
   },
   vskip() { S.skipped.add(E.q.id); render(); },
   unskip() { S.skipped.clear(); render(); },
-  choose(v) { E.q.answer = Number(v); $$('.pick').forEach((b, i) => { b.classList.toggle('right', i === E.q.answer); b.textContent = `${LETTERS[i]}. ${E.q.options[i]}${i === E.q.answer ? ' ✓' : ''}`; }); },
+  choose(v) { E.q.answer = Number(v); $$('.pick').forEach((b, i) => b.classList.toggle('right', i === E.q.answer)); },
   async drop(v) { await changePending((p) => { delete p.edits[v]; }, 'অ্যাডমিন: বদল ফেলে দেওয়া'); render(); },
   async publish() {
     if (!confirm('সব বদল ব্যবহারকারীদের কাছে পাঠাবেন?')) return;
     toast('প্রকাশ হচ্ছে…', 60000);
     await publish(); toast('প্রকাশ হয়েছে। কয়েক মিনিটে প্যাক তৈরি হবে।', 6000); render();
   },
-  async rebuild() { await buildPack(); toast('প্যাক বানানো শুরু হয়েছে'); },
+  async rebuild() { closeMenu(); await buildPack(); toast('প্যাক বানানো শুরু হয়েছে'); },
   async undo(v) {
     const c = S.history[Number(v)];
     await saveEdits([{pid: c.paper, id: c.id, after: c.before && {...c.before, rev: (c.after?.rev || c.before.rev || 1) + 1}}]);
     toast('আগের লেখা জমা হয়েছে। অ্যাপে ফেরাতে প্রকাশ করুন।'); go('publish');
   },
-  excel() { const i = document.createElement('input'); i.type = 'file'; i.accept = '.xlsx'; i.onchange = () => run(() => uploadExcel(i.files[0])); i.click(); },
+  excel() { closeMenu(); const i = document.createElement('input'); i.type = 'file'; i.accept = '.xlsx'; i.onchange = () => run(() => uploadExcel(i.files[0])); i.click(); },
 };
+const closeMenu = () => $('#menu')?.classList.remove('open');
 let busy = false;
 async function run(fn) {
   if (busy) return;
@@ -562,7 +583,7 @@ async function run(fn) {
   catch (e) { console.error(e); toast('হয়নি: ' + e.message, 7000); }
   finally { busy = false; document.body.style.cursor = ''; }
 }
-document.addEventListener('click', (e) => { const el = e.target.closest('[data-act]'); if (el) run(() => ACT[el.dataset.act](el.dataset.v)); });
+document.addEventListener('click', (e) => { if (!e.target.closest('.more')) closeMenu(); const el = e.target.closest('[data-act]'); if (el) run(() => ACT[el.dataset.act](el.dataset.v)); });
 document.addEventListener('submit', (e) => { e.preventDefault(); const t = $('#token').value.trim(); if (t) { localStorage.setItem('examkosh-token', t); start(); } });
 document.addEventListener('input', (e) => {
   const t = e.target;
@@ -572,7 +593,7 @@ document.addEventListener('input', (e) => {
 });
 document.addEventListener('change', (e) => {
   const t = e.target;
-  if (t.dataset.f && t.dataset.f !== 'text') { S.filter[t.dataset.f] = t.value; S.sel.clear(); if (t.dataset.f === 'subject') S.filter.topic = ''; S.page = 0; render(); }
+  if (t.dataset.f && t.dataset.f !== 'text') { S.filter[t.dataset.f] = t.value; S.sel.clear(); if (t.dataset.f === 'subject') S.filter.topic = ''; if (t.dataset.f === 'exam') S.filter.paper = ''; S.page = 0; render(); }
   else if (t.dataset.sel) { t.checked ? S.sel.add(t.dataset.sel) : S.sel.delete(t.dataset.sel); $('#results').innerHTML = listBody(); }
   else if (t.id === 'subject') { $('#topic').innerHTML = options(topicsOf(t.value)); checks(); }
   else if (t.id === 'folder') run(() => importFolder(t.files));
