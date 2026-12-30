@@ -34,7 +34,7 @@ async function readJson(repo, path, fallback) {
   catch (e) { if (e.status === 404 && fallback !== undefined) return fallback; throw e; }
 }
 /* One commit with many files. Retried once if someone else (the other device, the bot) committed in between. */
-async function commit(repo, files, message) {
+async function commit(repo, files, message, retry = true) {
   for (let attempt = 0; ; attempt++) {
     const head = (await gh(repo, `/git/ref/heads/${CFG.branch}`)).object.sha;
     let tree = (await gh(repo, `/git/commits/${head}`)).tree.sha;
@@ -52,7 +52,7 @@ async function commit(repo, files, message) {
     await flush();
     const c = await gh(repo, '/git/commits', {method: 'POST', body: {message, tree, parents: [head]}});
     try { await gh(repo, `/git/refs/heads/${CFG.branch}`, {method: 'PATCH', body: {sha: c.sha}}); return; }
-    catch (e) { if (attempt || e.status !== 422) throw e; }
+    catch (e) { if (!retry || attempt || e.status !== 422) throw e; }
   }
 }
 /* Read the newest pending list, change it, write it back: edits made on the other device survive. */
@@ -60,8 +60,8 @@ async function changePending(mutate, message) {
   for (let attempt = 0; ; attempt++) {
     const p = await readJson(CFG.data, 'pending.json', {edits: {}, papers: {}});
     mutate(p);
-    try { await commit(CFG.data, {'pending.json': JSON.stringify(p)}, message); S.pending = p; drawNav(); return; }
-    catch (e) { if (attempt || e.status !== 422) throw e; }
+    try { await commit(CFG.data, {'pending.json': JSON.stringify(p)}, message, false); S.pending = p; drawNav(); return; }
+    catch (e) { if (attempt >= 3 || e.status !== 422) throw e; }
   }
 }
 
@@ -123,6 +123,8 @@ async function publish() {
   S.pending = pending;
   const ids = new Set([...Object.values(pending.edits).map((e) => e.paper), ...Object.keys(pending.papers)]);
   if (!ids.size) return;
+  const fresh = await readJson(CFG.data, 'index.json');
+  S.papers = fresh.papers; S.rows = fresh.rows;
   const files = {}, rows = new Map(S.rows.map((r) => [r[R.id], r])), papers = new Map(S.papers.map((p) => [p.id, p])), log = [];
   for (const pid of ids) {
     delete S.cache[pid];
@@ -146,9 +148,14 @@ async function publish() {
   const index = {papers: [...papers.values()], rows: [...rows.values()]};
   /* Public repo first: if it fails, the changes are still waiting in the panel. */
   await commit(CFG.pub, files, `অ্যাডমিন প্যানেল থেকে ${log.length}টি বদল`);
-  await commit(CFG.data, {...files, 'index.json': JSON.stringify(index), 'history.json': JSON.stringify(history),
-    'pending.json': JSON.stringify({edits: {}, papers: {}})}, `প্রকাশ: ${log.length}টি বদল`);
-  S.papers = index.papers; S.rows = index.rows; S.history = history; S.pending = {edits: {}, papers: {}};
+  await commit(CFG.data, {...files, 'index.json': JSON.stringify(index), 'history.json': JSON.stringify(history)}, `প্রকাশ: ${log.length}টি বদল`);
+  S.papers = index.papers; S.rows = index.rows; S.history = history;
+  /* Only what was published leaves the waiting list; anything saved meanwhile stays. */
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  await changePending((p) => {
+    for (const [id, e] of Object.entries(pending.edits)) if (same(p.edits[id], e)) delete p.edits[id];
+    for (const [id, m] of Object.entries(pending.papers)) if (same(p.papers[id], m)) delete p.papers[id];
+  }, 'অ্যাডমিন: প্রকাশিত বদল সরানো');
   await buildPack();
 }
 const buildPack = () => gh(CFG.pub, '/actions/workflows/publish.yml/dispatches', {method: 'POST', body: {ref: CFG.branch}});
@@ -318,7 +325,9 @@ async function save(then) {
   const q = readForm(), bad = problems(q);
   if (bad.length) return toast(bad.join(', '));
   if (!E.isNew && JSON.stringify(q) !== JSON.stringify(E.q)) q.rev = (E.q.rev || 1) + 1;
-  const order = filtered().map((r) => r[R.id]), next = order[order.indexOf(q.id) + 1];
+  let order = filtered().map((r) => r[R.id]);
+  if (!order.includes(q.id)) order = allRows().filter((r) => r[R.paper] === E.pid).sort((a, b) => a[R.order] - b[R.order]).map((r) => r[R.id]);
+  const at = order.indexOf(q.id), next = at < 0 ? undefined : order[at + 1];
   await saveEdits([{pid: E.pid, id: q.id, after: q}]);
   toast('সংরক্ষণ হয়েছে। অ্যাপে যেতে "প্রকাশ" করুন।');
   if (then === 'next' && next) go('edit/' + encodeURIComponent(next));
@@ -364,7 +373,7 @@ function publishScreen() {
     `<div class="card">${edits.map(([id, c]) => changeLine(id, c, `<button class="o" data-act="drop" data-v="${esc(id)}">ফেলে দিন</button>`)).join('')}
     ${Object.values(S.pending.papers).map((p) => `<div class="line"><div class="grow">প্রশ্নপত্র: <b>${esc(p.title)}</b></div></div>`).join('')}
     ${n || np ? '' : '<div class="pad mut">প্রকাশের অপেক্ষায় কিছু নেই</div>'}</div>
-    <div class="mut">প্রকাশের কয়েক মিনিট পর প্যাক তৈরি হয়। ফোনে নেট থাকলে অ্যাপ দিনে একবার আপডেট নেয়।</div>`;
+    <div class="mut">প্রকাশের কয়েক মিনিট পর প্যাক তৈরি হয়। ফোনে Wi-Fi থাকলে অ্যাপ দিনে একবার আপডেট নেয়।</div>`;
 }
 function historyScreen() {
   return head('ইতিহাস') + `<div class="card">${S.history.slice(0, 200).map((c, i) => changeLine(c.id, c, `<button class="o" data-act="undo" data-v="${i}">আগেরটায় ফেরান</button>`, ' · প্রকাশিত')).join('') || '<div class="pad mut">এখনো কিছু প্রকাশ হয়নি</div>'}</div>`;
@@ -429,14 +438,16 @@ async function uploadExcel(file) {
 /* Papers that the spreadsheet upload added live only in the public repo: copy them into the panel's data. */
 async function syncExcel() {
   if (!S.papers.length) return;
-  const tree = await gh(CFG.pub, `/git/trees/${CFG.branch}?recursive=1`);
-  const known = new Set(S.papers.map(paperPath));
-  const fresh = tree.tree.filter((f) => /^papers\/[^/]+\/[^/]+\.json$/.test(f.path) && !known.has(f.path));
+  const tree = (repo) => gh(repo, `/git/trees/${CFG.branch}?recursive=1`).then((t) => t.tree);
+  const mine = new Map((await tree(CFG.data)).map((f) => [f.path, f.sha]));
+  const fresh = (await tree(CFG.pub)).filter((f) => /^papers\/[^/]+\/[^/]+\.json$/.test(f.path) && mine.get(f.path) !== f.sha);
   if (!fresh.length) return;
   const files = {};
   for (const f of fresh) {
     const data = await readJson(CFG.pub, f.path), qs = data.questions.filter((q) => q.status === 'published');
-    files[paperPath(data.paper)] = JSON.stringify(data, null, 1) + '\n';
+    files[f.path] = await gh(CFG.pub, `/contents/${f.path}?ref=${CFG.branch}`, {raw: true});
+    S.papers = S.papers.filter((p) => p.id !== data.paper.id);
+    S.rows = S.rows.filter((r) => r[R.paper] !== data.paper.id);
     S.papers.push({...data.paper, count: qs.length});
     qs.forEach((q) => S.rows.push(rowOf(data.paper.id, q)));
   }
@@ -455,7 +466,7 @@ async function start() {
   if (!S.token) return login();
   $('#app').innerHTML = '<div class="login"><div class="card">প্রশ্ন আনা হচ্ছে…</div></div>';
   try {
-    S.tax = S.tax || await (await fetch('taxonomy.json')).json();
+    S.tax = S.tax || window.TAXONOMY || await (await fetch('taxonomy.json')).json();
     await gh(CFG.data, '');
     const index = await readJson(CFG.data, 'index.json', null);
     if (index) { S.papers = index.papers; S.rows = index.rows; }
@@ -465,7 +476,7 @@ async function start() {
     $('#app').innerHTML = '<nav></nav><main></main>';
     await render();
   } catch (e) {
-    localStorage.removeItem('examkosh-token');
+    if ([401, 403, 404].includes(e.status)) localStorage.removeItem('examkosh-token');
     login(e.status === 401 ? 'চাবিটি ঠিক নয়' : e.status === 404 ? 'গোপন রিপো পাওয়া যায়নি বা চাবিতে অনুমতি নেই' : 'সংযোগ হয়নি: ' + e.message);
   }
 }
@@ -492,7 +503,7 @@ async function render() {
 
 const ACT = {
   logout() { localStorage.removeItem('examkosh-token'); location.hash = ''; location.reload(); },
-  quick(v) { S.filter = v === 'all' ? {} : {tag: v}; S.page = 0; go('list'); },
+  quick(v) { S.filter = v === 'all' ? {} : {tag: v}; S.page = 0; S.sel.clear(); go('list'); },
   tag(v) { S.filter.tag = v; S.page = 0; S.sel.clear(); render(); },
   page(v) { S.page += Number(v); $('#results').innerHTML = listBody(); window.scrollTo(0, 0); },
   edit(v) { go('edit/' + encodeURIComponent(v)); },
@@ -555,16 +566,16 @@ document.addEventListener('click', (e) => { const el = e.target.closest('[data-a
 document.addEventListener('submit', (e) => { e.preventDefault(); const t = $('#token').value.trim(); if (t) { localStorage.setItem('examkosh-token', t); start(); } });
 document.addEventListener('input', (e) => {
   const t = e.target;
-  if (t.dataset.f === 'text') { S.filter.text = t.value; S.page = 0; clearTimeout(S.typing); S.typing = setTimeout(() => { $('#results').innerHTML = listBody(); }, 250); }
+  if (t.dataset.f === 'text') { S.filter.text = t.value; S.page = 0; S.sel.clear(); clearTimeout(S.typing); S.typing = setTimeout(() => { $('#results').innerHTML = listBody(); }, 250); }
   else if (t.id === 'pfind') $('#plist').innerHTML = paperChoices(t.value);
   else if (E && $('#checks')) checks();
 });
 document.addEventListener('change', (e) => {
   const t = e.target;
-  if (t.dataset.f && t.dataset.f !== 'text') { S.filter[t.dataset.f] = t.value; if (t.dataset.f === 'subject') S.filter.topic = ''; S.page = 0; render(); }
+  if (t.dataset.f && t.dataset.f !== 'text') { S.filter[t.dataset.f] = t.value; S.sel.clear(); if (t.dataset.f === 'subject') S.filter.topic = ''; S.page = 0; render(); }
   else if (t.dataset.sel) { t.checked ? S.sel.add(t.dataset.sel) : S.sel.delete(t.dataset.sel); $('#results').innerHTML = listBody(); }
   else if (t.id === 'subject') { $('#topic').innerHTML = options(topicsOf(t.value)); checks(); }
   else if (t.id === 'folder') run(() => importFolder(t.files));
 });
-window.addEventListener('hashchange', () => run(render));
+window.addEventListener('hashchange', () => render().catch((e) => toast('হয়নি: ' + e.message, 7000)));
 start();
