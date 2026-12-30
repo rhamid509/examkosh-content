@@ -56,3 +56,4 @@ main{padding:6px 12px 110px}h1{font-size:23px;width:100%}.pad{padding:18px 16px}
 @media(min-width:901px){.search button{display:none}#menu a{padding:6px 20px}.fab{min-height:52px;padding:12px 22px}.tabs a{height:50px}}
 .chev{display:none;font-style:normal}.sub{display:none}
 @media(min-width:901px){.phone{display:none}.chev{display:block;margin-left:auto}.sub{display:block;margin:2px 0 6px 30px;padding-left:8px;border-left:2px solid var(--line)}.sub a{display:block;height:auto;padding:6px 14px;font-size:15px;font-weight:400}.sub hr{border:0;border-top:1px solid var(--line);margin:6px 12px}}
+@media(min-width:901px){.tabs .fab{margin:6px 0;flex:none}}

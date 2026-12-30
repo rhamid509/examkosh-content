@@ -161,12 +161,14 @@ async function publish() {
 const buildPack = () => gh(CFG.pub, '/actions/workflows/publish.yml/dispatches', {method: 'POST', body: {ref: CFG.branch}});
 
 /* ---------- screens ---------- */
-const TABS = [['list', 'প্রশ্ন'], ['verify', 'যাচাই'], ['publish', 'প্রকাশ']];
+const TABS = [['dash', 'সারাংশ'], ['list', 'প্রশ্ন'], ['verify', 'যাচাই'], ['publish', 'প্রকাশ'], ['history', 'ইতিহাস']];
 const icon = (d) => `<svg viewBox="0 0 24 24">${d}</svg>`;
 const ICONS = {
   list: icon('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'),
   verify: icon('<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/>'),
   publish: icon('<path d="M12 16V4M7 9l5-5 5 5M4 17v3h16v-3"/>'),
+  dash: icon('<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>'),
+  history: icon('<path d="M3 12a9 9 0 1 0 3-6.700L3 8M3 3v5h5M12 7v5l3 2"/>'),
   plus: icon('<path d="M12 5v14M5 12h14"/>'),
 };
 const route = () =>
@@ -175,16 +177,15 @@ const go = (h) => { if (location.hash === '#' + h) render(); else location.hash 
 function drawNav() {
   const nav = $('nav'); if (!nav) return;
   const at = route()[0] || 'list', n = Object.keys(S.pending.edits).length;
-  const tab = at === 'verify' ? 'verify' : at === 'publish' || at === 'history' ? 'publish' : 'list';
+  const tab = TABS.some(([k]) => k === at) ? at : 'list';
   const item = (act, v, t) => `<a data-act="${act}" data-v="${v}">${t}</a>`;
   /* The question pages: a submenu under "প্রশ্ন" on a computer, part of the ⋯ menu on a phone. */
-  const sub = `${item('page', 'dash', 'সারাংশ')}${item('page', 'papers', 'সব প্রশ্নপত্র')}${item('page', 'newpaper', 'নতুন প্রশ্নপত্র')}${item('page', 'history', 'ইতিহাস')}<hr>
+  const sub = `${item('page', 'papers', 'সব প্রশ্নপত্র')}${item('page', 'newpaper', 'নতুন প্রশ্নপত্র')}<hr>
     ${item('quick', 'nosource', 'সূত্র নেই এমন প্রশ্ন')}${item('quick', 'cancelled', 'বাতিল প্রশ্ন')}${item('quick', 'changed', 'বদলানো প্রশ্ন')}${item('quick', 'dup', 'একই প্রশ্ন একাধিকবার')}
     ${item('morefilters', '', 'বছর ও বিষয় দিয়ে বাছাই')}${item('picking', '', 'একসাথে অনেক বাছাই')}<hr>${item('excel', '', 'এক্সেল আপলোড')}`;
   const link = ([k, t]) => `<a href="#${k}" ${k === 'list' ? `data-act="sub" aria-expanded="${S.sub}"` : ''} class="${tab === k ? 'on' : ''}">${ICONS[k]}<span>${t}</span>${k === 'publish' && n ? `<b class="badge">${bn(n)}</b>` : ''}${k === 'list' ? `<i class="chev">${S.sub ? '▴' : '▾'}</i>` : ''}</a>`;
   nav.innerHTML = `<div class="brand"><img src="logo.png" alt="">ExamKosh</div>
-    <button class="fab" data-act="new">${ICONS.plus}নতুন প্রশ্ন</button>
-    <div class="tabs">${link(TABS[0])}${S.sub ? `<div class="sub">${sub}</div>` : ''}${link(TABS[1])}${link(TABS[2])}</div>
+    <div class="tabs">${link(TABS[0])}<button class="fab" data-act="new">${ICONS.plus}নতুন প্রশ্ন</button>${link(TABS[1])}${S.sub ? `<div class="sub">${sub}</div>` : ''}${TABS.slice(2).map(link).join('')}</div>
     <div class="more"><button class="dots" data-act="menu" aria-label="আরও অপশন">⋯</button><div id="menu">
       <div class="phone">${sub}<hr></div>${item('rebuild', '', 'প্যাক আবার বানান')}${item('logout', '', 'বের হন')}</div></div>`;
 }
