@@ -1,0 +1,3425 @@
+{
+ "paper": {
+  "id": "bcs-10-pre",
+  "exam": "bcs",
+  "title": "১০তম বিসিএস প্রিলিমিনারি",
+  "year": 1990,
+  "date": null,
+  "set": null,
+  "question_count": 100,
+  "minutes": 60,
+  "marks_per_question": 1,
+  "negative_per_wrong": null
+ },
+ "questions": [
+  {
+   "id": "bcs-10-pre-q001",
+   "order": 1,
+   "subject": "english_language",
+   "topic": "english_language.verb_tense",
+   "stem": "Choose the correct alternative to complete the sentence? [বাক্য: He ___ to see us if he had been able to.]",
+   "options": [
+    "would come",
+    "may come",
+    "may have come",
+    "would have come"
+   ],
+   "answer": 3,
+   "explanation": "If-clause-এ past perfect (had been able) থাকলে main clause-এ would have + past participle বসে। তাই would have come সঠিক।",
+   "related": [
+    "Third conditional অতীতের অবাস্তব শর্ত বোঝায়: If + past perfect, would have + V3।",
+    "Second conditional: If + past simple, would + V1।"
+   ],
+   "sources": [
+    {
+     "title": "Cambridge Dictionary",
+     "url": "https://dictionary.cambridge.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q002",
+   "order": 2,
+   "subject": "english_language",
+   "topic": "english_language.vocabulary",
+   "stem": "Choose the appropriate alternative to complete the sentence. ‘He had a - of fever.’",
+   "options": [
+    "strong attack",
+    "severe attack",
+    "serious kind",
+    "bad attack"
+   ],
+   "answer": 1,
+   "explanation": "রোগের আক্রমণ বোঝাতে attack-এর আগে severe ব্যবহৃত হয়। \"a severe attack of fever\" স্বাভাবিক collocation; বাকিগুলো চলে না।",
+   "related": [
+    "Severe মানে তীব্র বা কঠোর।",
+    "রোগ বা আবহাওয়ার তীব্রতা বোঝাতে severe ব্যবহৃত হয়।"
+   ],
+   "sources": [
+    {
+     "title": "Cambridge Dictionary",
+     "url": "https://dictionary.cambridge.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q003",
+   "order": 3,
+   "subject": "english_language",
+   "topic": "english_language.voice_narration",
+   "stem": "Choose the correct sentence. (প্রশ্ন 3)",
+   "options": [
+    "I asked Javed had he passed",
+    "I asked Javed if he had passed",
+    "I asked Javed if you had passed",
+    "I asked Javed that had he passed"
+   ],
+   "answer": 1,
+   "explanation": "Indirect question-এ yes/no প্রশ্নের reporting-এ if বা whether বসে এবং বাক্য assertive order নেয়। সময় অতীত বলে had passed, আর Javed-কে বোঝাতে he।",
+   "related": [
+    "Yes/no প্রশ্নের indirect speech-এ if বা whether ব্যবহৃত হয়।",
+    "Indirect speech-এ প্রশ্নবোধক চিহ্ন বসে না এবং verb আগে আসে না।"
+   ],
+   "sources": [
+    {
+     "title": "Cambridge Dictionary",
+     "url": "https://dictionary.cambridge.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q004",
+   "order": 4,
+   "subject": "english_language",
+   "topic": "english_language.sentence",
+   "stem": "Choose the correct sentence. (প্রশ্ন 4)",
+   "options": [
+    "A few of the three boys got a prize",
+    "Each of the three boys got a prize",
+    "Every of the three boys got a prize",
+    "All of the three boys got a prize"
+   ],
+   "answer": 1,
+   "explanation": "Each of-এর পর plural noun বসে, কিন্তু verb singular হয়; a prize-এর সঙ্গেও মেলে। Every of অশুদ্ধ, আর A few/All of এখানে অর্থ ও সংগতি রাখে না।",
+   "related": [
+    "Every-এর পর of বসে না; Every one of বসতে পারে।",
+    "Each, either, neither-এর পর verb singular হয়।"
+   ],
+   "sources": [
+    {
+     "title": "Cambridge Dictionary",
+     "url": "https://dictionary.cambridge.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q005",
+   "order": 5,
+   "subject": "english_language",
+   "topic": "english_language.parts_of_speech",
+   "stem": "Choose the correct sentence. (প্রশ্ন 5)",
+   "options": [
+    "The man that said that was a fool",
+    "The man who said that was a fool",
+    "The man that said that was a fool",
+    "The man which said that was a fool"
+   ],
+   "answer": 1,
+   "explanation": "ব্যক্তি বোঝাতে relative pronoun হিসেবে who সবচেয়ে সুপ্রচলিত। Which বস্তু বা প্রাণীর জন্য। (ক) ও (গ) অপশন হুবহু একই লেখা।",
+   "related": [
+    "Who ব্যক্তির জন্য, which বস্তু বা প্রাণীর জন্য, that দুটির জন্যই চলে।",
+    "Whose সম্বন্ধ বোঝায়।"
+   ],
+   "sources": [
+    {
+     "title": "Cambridge Dictionary",
+     "url": "https://dictionary.cambridge.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q006",
+   "order": 6,
+   "subject": "english_language",
+   "topic": "english_language.sentence",
+   "stem": "Choose the correct answer. How long did you wait?",
+   "options": [
+    "Till lunch time.",
+    "Till he came.",
+    "Until six o’clock.",
+    "Since this morning."
+   ],
+   "answer": 1,
+   "explanation": "\"How long\" প্রশ্নের উত্তরে সময়ের সীমা বোঝাতে till/until ব্যবহৃত হয়। প্রকাশিত উত্তর \"Till he came\"; Since দিয়ে অতীতের শুরু বোঝায়, তাই \"Since this morning\" ঠিক নয়। (গ) অপশনও সময়সীমা বোঝায়, তাই প্রশ্নটি কিছুটা অস্পষ্ট।",
+   "related": [
+    "How long প্রশ্নে সময়ের দৈর্ঘ্য জানতে চাওয়া হয়।",
+    "Since দিয়ে শুরুর সময় এবং for দিয়ে সময়ের পরিমাণ বোঝানো হয়।"
+   ],
+   "sources": [
+    {
+     "title": "Cambridge Dictionary",
+     "url": "https://dictionary.cambridge.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q007",
+   "order": 7,
+   "subject": "english_language",
+   "topic": "english_language.preposition",
+   "stem": "What will be the correct preposition to complete the sentence? ‘I am not bad-tennis’.",
+   "options": [
+    "in",
+    "at",
+    "about",
+    "with"
+   ],
+   "answer": 1,
+   "explanation": "কোনো খেলা বা কাজে দক্ষ বা অদক্ষ বোঝাতে good at, bad at ব্যবহৃত হয়। তাই \"I am not bad at tennis\"।",
+   "related": [
+    "Good at, bad at, clever at, quick at ইত্যাদির পর at বসে।",
+    "Fond of, afraid of, proud of-এ of বসে।"
+   ],
+   "sources": [
+    {
+     "title": "Cambridge Dictionary",
+     "url": "https://dictionary.cambridge.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q008",
+   "order": 8,
+   "subject": "english_language",
+   "topic": "english_language.vocabulary",
+   "stem": "What is the antonym of ‘Gentle’?",
+   "options": [
+    "Harsh",
+    "Modest",
+    "Clever",
+    "Rude"
+   ],
+   "answer": 3,
+   "explanation": "Gentle অর্থ নম্র, ভদ্র, কোমল স্বভাবের। এর বিপরীত শব্দ Rude, অর্থ অভদ্র, রূঢ়। যেমন: a gentle reply (নম্র উত্তর) ↔ a rude reply (অভদ্র উত্তর)।\n\nঅন্য অপশন:\n• Harsh (কঠোর, কর্কশ): \"কোমল\" অর্থে এটিও gentle-এর বিপরীত হতে পারে, তবে এই প্রশ্নে মানুষের আচরণ বা স্বভাব অর্থে Rude-কে উত্তর ধরা হয়েছে।\n• Modest: বিনয়ী\n• Clever: চালাক, বুদ্ধিমান",
+   "related": [
+    "Gentle-এর বিপরীত হিসেবে rough ও harsh দুটোই প্রচলিত।"
+   ],
+   "sources": [
+    {
+     "title": "Cambridge Dictionary",
+     "url": "https://dictionary.cambridge.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 2
+  },
+  {
+   "id": "bcs-10-pre-q009",
+   "order": 9,
+   "subject": "english_language",
+   "topic": "english_language.vocabulary",
+   "stem": "What is the synonym of ‘Jovial’?",
+   "options": [
+    "Jolly",
+    "Gay",
+    "Jealous",
+    "Happy"
+   ],
+   "answer": 0,
+   "explanation": "Jovial মানে হাসিখুশি, আমুদে। Jolly, gay ও happy তিনটিই কাছাকাছি, তাই প্রশ্নটি বাতিল করা হয়েছিল।",
+   "related": [
+    "Jovial মানে হাসিখুশি স্বভাবের।",
+    "Merry, cheerful ও genial কাছাকাছি অর্থের শব্দ।"
+   ],
+   "sources": [
+    {
+     "title": "Cambridge Dictionary",
+     "url": "https://dictionary.cambridge.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "cancelled",
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q010",
+   "order": 10,
+   "subject": "english_language",
+   "topic": "english_language.vocabulary",
+   "stem": "What is the synonym of ‘Competent’?",
+   "options": [
+    "Circumspect",
+    "Discrete",
+    "Capable",
+    "Prudent"
+   ],
+   "answer": 2,
+   "explanation": "Competent মানে যোগ্য, দক্ষ। Capable-এর অর্থও সক্ষম বা যোগ্য, তাই এটি synonym।",
+   "related": [
+    "Competent-এর বিপরীত incompetent।",
+    "Circumspect মানে সতর্ক, prudent মানে বিচক্ষণ।"
+   ],
+   "sources": [
+    {
+     "title": "Cambridge Dictionary",
+     "url": "https://dictionary.cambridge.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q011",
+   "order": 11,
+   "subject": "english_literature",
+   "topic": "english_literature.american",
+   "stem": "Who is the author of ‘A Farewell to Arms’?",
+   "options": [
+    "H. G. Wells",
+    "George Orwell",
+    "Thomas Hardy",
+    "Ernest Hemingway"
+   ],
+   "answer": 3,
+   "explanation": "\"A Farewell to Arms\" উপন্যাসের লেখক মার্কিন ঔপন্যাসিক আর্নেস্ট হেমিংওয়ে। এটি প্রথম বিশ্বযুদ্ধের পটভূমির উপন্যাস।",
+   "related": [
+    "Hemingway \"The Old Man and the Sea\"-ও লিখেছেন।",
+    "Hemingway সাহিত্যে নোবেল পুরস্কার পেয়েছেন।"
+   ],
+   "sources": [
+    {
+     "title": "Encyclopaedia Britannica",
+     "url": "https://www.britannica.com/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q012",
+   "order": 12,
+   "subject": "english_literature",
+   "topic": "english_literature.modern",
+   "stem": "Who is the author of ‘Animal Farm’?",
+   "options": [
+    "Thomas More",
+    "George Orwell",
+    "Boris Pasternak",
+    "Charles Dickens"
+   ],
+   "answer": 1,
+   "explanation": "\"Animal Farm\"-এর লেখক জর্জ অরওয়েল (ছদ্মনাম, আসল নাম এরিক আর্থার ব্লেয়ার)। এটি রূপক ধাঁচের রাজনৈতিক ব্যঙ্গ।",
+   "related": [
+    "Orwell-এর আরেক বিখ্যাত বই \"Nineteen Eighty-Four\"।",
+    "Thomas More-এর বই \"Utopia\"।"
+   ],
+   "sources": [
+    {
+     "title": "Encyclopaedia Britannica",
+     "url": "https://www.britannica.com/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q013",
+   "order": 13,
+   "subject": "international_affairs",
+   "topic": "international_affairs.history",
+   "stem": "Who is the author of ‘India Wins Freedom’?",
+   "options": [
+    "Mahatma Gandhi",
+    "J. L. Nehru",
+    "Abul Kalam Azad",
+    "Moulana Akram Khan"
+   ],
+   "answer": 2,
+   "explanation": "\"India Wins Freedom\" আবুল কালাম আজাদের আত্মজীবনীমূলক রচনা। তিনি ভারতের স্বাধীনতা আন্দোলনের নেতা ও স্বাধীন ভারতের প্রথম শিক্ষামন্ত্রী ছিলেন।",
+   "related": [
+    "Nehru-র আত্মজীবনী \"An Autobiography\" এবং \"The Discovery of India\" বিখ্যাত।",
+    "Gandhi-র আত্মজীবনী \"My Experiments with Truth\"।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q014",
+   "order": 14,
+   "subject": "english_language",
+   "topic": "english_language.parts_of_speech",
+   "stem": "What kind of noun is ‘Cattle’?",
+   "options": [
+    "Proper",
+    "Common",
+    "Collective",
+    "Material"
+   ],
+   "answer": 2,
+   "explanation": "Cattle গরু-মহিষ-ছাগলের মতো প্রাণীর দলকে বোঝায় এবং সব সময় plural ক্রিয়ার সঙ্গে চলে; ব্যাকরণ বইয়ে এটি collective noun ধরা হয়। প্রকাশিত উত্তর ছিল Common।",
+   "related": [
+    "Collective noun-এর উদাহরণ: class, army, jury, committee।",
+    "Cattle plural, তাই \"cattle are\" হয়।"
+   ],
+   "sources": [
+    {
+     "title": "Cambridge Dictionary",
+     "url": "https://dictionary.cambridge.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "disputed",
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q015",
+   "order": 15,
+   "subject": "english_language",
+   "topic": "english_language.parts_of_speech",
+   "stem": "What kind of noun is ‘Girl’?",
+   "options": [
+    "Proper",
+    "Common",
+    "Collective",
+    "Material"
+   ],
+   "answer": 1,
+   "explanation": "Girl একটি নির্দিষ্ট নামহীন শ্রেণির সবাইকে বোঝায়, তাই এটি common noun।",
+   "related": [
+    "Proper noun কোনো নির্দিষ্ট ব্যক্তি বা স্থানের নাম, যেমন Dhaka।",
+    "Material noun পদার্থ বোঝায়, যেমন gold।"
+   ],
+   "sources": [
+    {
+     "title": "Cambridge Dictionary",
+     "url": "https://dictionary.cambridge.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q016",
+   "order": 16,
+   "subject": "english_language",
+   "topic": "english_language.idioms",
+   "stem": "What is the meaning of ‘White Elephant’?",
+   "options": [
+    "An elephant of white colour",
+    "A very costly or troublesome possession",
+    "A black marketer",
+    "A hoarder"
+   ],
+   "answer": 1,
+   "explanation": "White elephant মানে এমন সম্পদ বা জিনিস যা রক্ষণাবেক্ষণে বিপুল খরচ, কিন্তু উপকার নগণ্য। আক্ষরিক অর্থ নয়।",
+   "related": [
+    "Idiom-এর অর্থ শব্দ ধরে ধরে নয়, পুরো গুচ্ছের।",
+    "Red herring, black sheep-ও জনপ্রিয় idiom।"
+   ],
+   "sources": [
+    {
+     "title": "Cambridge Dictionary",
+     "url": "https://dictionary.cambridge.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q017",
+   "order": 17,
+   "subject": "bangla_language",
+   "topic": "bangla_language.misc",
+   "stem": "‘আনারস’ এবং ‘চাবি’ শব্দ দুটি বাংলা ভাষা গ্রহণ করেছে -",
+   "options": [
+    "পর্তুগিজ ভাষা থেকে",
+    "আরবি ভাষা থেকে",
+    "দেশী ভাষা থেকে",
+    "ওলন্দাজ ভাষা থেকে"
+   ],
+   "answer": 0,
+   "explanation": "আনারস ও চাবি পর্তুগিজ থেকে আসা শব্দ। পর্তুগিজরা বাংলায় ব্যবসা করতে এসে এ ধরনের বহু শব্দ রেখে গেছে।",
+   "related": [
+    "পর্তুগিজ শব্দ: আলমারি, বালতি, পেরেক, গির্জা, কামরা।",
+    "আরবি শব্দ: কলম, কিতাব, আদালত।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q018",
+   "order": 18,
+   "subject": "bangla_language",
+   "topic": "bangla_language.spelling",
+   "stem": "শুদ্ধ বানান কোনটি?",
+   "options": [
+    "মূমুর্ষু",
+    "মুমূর্ষু",
+    "মূমুর্ষ",
+    "মুমূর্ষ"
+   ],
+   "answer": 1,
+   "explanation": "শুদ্ধ বানান \"মুমূর্ষু\": প্রথম ম-তে হ্রস্ব উ, দ্বিতীয় ম-তে দীর্ঘ ঊ এবং শেষে হ্রস্ব উ। অন্য অপশনে ই-কার-উ-কার বা র্ষ-র ক্রম ভুল।",
+   "related": [
+    "মুমূর্ষু মানে মরণাপন্ন।",
+    "মুমূর্ষু শব্দটি তৎসম, তাই এর বানান পরিবর্তন করা যায় না।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q019",
+   "order": 19,
+   "subject": "bangla_language",
+   "topic": "bangla_language.misc",
+   "stem": "গুরুচণ্ডালী দোষমুক্ত কোনটি?",
+   "options": [
+    "শবপোড়া",
+    "মড়াদাহ",
+    "শবদাহ",
+    "শবমড়া"
+   ],
+   "answer": 2,
+   "explanation": "গুরুচণ্ডালী দোষ হয় সাধু ও চলিত বা তৎসম ও দেশি শব্দ মিশলে। \"শবদাহ\" শব্দের দুই অংশই তৎসম, তাই দোষমুক্ত; \"শবপোড়া\", \"মড়াদাহ\" ও \"শবমড়া\"-য় তৎসম আর দেশি শব্দ মিশেছে।",
+   "related": [
+    "গুরুচণ্ডালী দোষ ভাষারীতির মিশ্রণ।",
+    "শব্দের উৎসভেদে তৎসম, তদ্ভব, দেশি, বিদেশি ভাগ হয়।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q020",
+   "order": 20,
+   "subject": "bangla_literature",
+   "topic": "bangla_literature.drama",
+   "stem": "‘কবর’ নাটকটির লেখক-",
+   "options": [
+    "জসীমউদ্‌দীন",
+    "নজরুল ইসলাম",
+    "মুনীর চৌধুরী",
+    "দ্বিজেন্দ্রলাল রায়"
+   ],
+   "answer": 2,
+   "explanation": "\"কবর\" মুনীর চৌধুরীর একাঙ্কিকা নাটক। ভাষা আন্দোলনের পটভূমিতে লেখা, কারাগারে বসে রচিত।",
+   "related": [
+    "মুনীর চৌধুরীর অন্যান্য নাটক: রক্তাক্ত প্রান্তর, চিঠি।",
+    "কবর নাটকে ভাষা আন্দোলনের শহীদদের কথা এসেছে।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q021",
+   "order": 21,
+   "subject": "bangla_language",
+   "topic": "bangla_language.idioms",
+   "stem": "‘উভয়কূল রক্ষা’ অর্থে ব্যবহৃত প্রবচন কোনটি?",
+   "options": [
+    "কারো পৌষ মাস, কারো সর্বনাশ",
+    "চাল না চুলো, ঢেঁকী না কুলো",
+    "সাপও মরে, লাঠিও না ভাঙ্গে",
+    "বোঝার উপর, শাকের আঁটি"
+   ],
+   "answer": 2,
+   "explanation": "\"সাপও মরে, লাঠিও না ভাঙে\" মানে কৌশলে দুদিক রক্ষা করা, অর্থাৎ উভয়কূল রক্ষা। বাকি প্রবচনের অর্থ ভিন্ন, যেমন \"কারো পৌষ মাস, কারো সর্বনাশ\" মানে একজনের লাভ আরেকজনের ক্ষতি।",
+   "related": [
+    "\"বোঝার উপর শাকের আঁটি\" মানে অতিরিক্ত বোঝা।",
+    "\"চাল না চুলো, ঢেঁকি না কুলো\" মানে দারিদ্র্য।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q022",
+   "order": 22,
+   "subject": "bangla_language",
+   "topic": "bangla_language.spelling",
+   "stem": "শুদ্ধ বাক্য কোনটি?",
+   "options": [
+    "দুর্বলবশত অনাথিনী বসে পড়ল",
+    "দুর্বলতাবশতঃ অনাথিনী বসে পড়ল",
+    "দুর্বলতাবশত অনাথা বসে পড়ল",
+    "দুর্বলবশত অনাথা বসে পড়ল"
+   ],
+   "answer": 2,
+   "explanation": "\"দুর্বলতা\" ভাববাচক শব্দ, তার সঙ্গে \"বশত\" বসে কারণ বোঝায়। শব্দের শেষে বিসর্গ বসে না বলে \"বশতঃ\" ভুল। স্ত্রী বোঝাতে \"অনাথা\" শুদ্ধ রূপ।",
+   "related": [
+    "তৎসম শব্দের শেষে বিসর্গ সাধারণত বর্জিত।",
+    "স্ত্রীলিঙ্গে আ-প্রত্যয়ান্ত রূপ: অনাথা, বিধবা।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q023",
+   "order": 23,
+   "subject": "bangla_language",
+   "topic": "bangla_language.pratyay",
+   "stem": "ক্রিয়া পদের মূল অংশকে বলা হয়-",
+   "options": [
+    "বিভক্তি",
+    "ধাতু",
+    "প্রত্যয়",
+    "কৃৎ"
+   ],
+   "answer": 1,
+   "explanation": "ক্রিয়ার মূল অংশকে ধাতু বলে। ধাতুর সঙ্গে বিভক্তি যুক্ত হয়ে ক্রিয়াপদ গঠিত হয়, যেমন কর্‌ + ই = করি।",
+   "related": [
+    "ধাতু সাধিত ও মৌলিক দুই ধরনের।",
+    "কৃৎ প্রত্যয় ধাতুর সঙ্গে যুক্ত হয়।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q024",
+   "order": 24,
+   "subject": "bangla_language",
+   "topic": "bangla_language.sandhi",
+   "stem": "‘রত্নাকর’ শব্দটির সন্ধি বিচ্ছেদ-",
+   "options": [
+    "রত্না + কর",
+    "রত্ন + কর",
+    "রত্না + আকার",
+    "রত্ন + আকর"
+   ],
+   "answer": 3,
+   "explanation": "রত্ন + আকর = রত্নাকর। অ-কারের পর আ-কার এলে দুটি মিলে আ-কার হয়, এটি স্বরসন্ধির নিয়ম।",
+   "related": [
+    "স্বরসন্ধির উদাহরণ: হিম + আলয় = হিমালয়।",
+    "রত্নাকর মানে সমুদ্র।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q025",
+   "order": 25,
+   "subject": "bangla_language",
+   "topic": "bangla_language.misc",
+   "stem": "কোন দ্বিরুক্ত শব্দদুটি বহুবচন সংকেত করে?",
+   "options": [
+    "পাকা পাকা আম",
+    "ছি ছি কি করছ",
+    "নরম নরম হাত",
+    "উড়ু উড়ু মন"
+   ],
+   "answer": 0,
+   "explanation": "\"পাকা পাকা আম\" পুনরুক্তিতে বহু আম বোঝায়, অর্থাৎ বহুবচন। ছি ছি ঘৃণা, নরম নরম আতিশয্য, উড়ু উড়ু অস্থিরতা বোঝায়।",
+   "related": [
+    "দ্বিরুক্তি শব্দ নানা অর্থে ব্যবহৃত হয়: আধিক্য, বহুত্ব, ধ্বনি অনুকরণ।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q026",
+   "order": 26,
+   "subject": "bangla_language",
+   "topic": "bangla_language.idioms",
+   "stem": "কোন প্রবচন বাক্য ব্যবহারিক দিক হতে সঠিক?",
+   "options": [
+    "যত গর্জে তত বৃষ্টি হয় না",
+    "অধিক সন্ন্যাসীতে গাজন নষ্ট",
+    "নাচতে না জানলে উঠোন ভাঙ্গা",
+    "যেখানে বাঘের ভয় সেখানে বিপদ হয়"
+   ],
+   "answer": 1,
+   "explanation": "\"অধিক সন্ন্যাসীতে গাজন নষ্ট\" মানে বেশি লোকের হস্তক্ষেপে কাজ পণ্ড হয়, যা বাস্তব অভিজ্ঞতায় সত্য। বাকিগুলো প্রচলিত প্রবচনের বিকৃত রূপ বা অর্থহীন; যেমন প্রচলিত রূপ \"যত গর্জে তত বর্ষে না\"।",
+   "related": [
+    "\"নাচতে না জানলে উঠোন বাঁকা\" প্রচলিত রূপ।",
+    "\"যেখানে বাঘের ভয়, সেখানেই সন্ধ্যা হয়\" প্রচলিত রূপ।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q027",
+   "order": 27,
+   "subject": "bangla_literature",
+   "topic": "bangla_literature.poetry",
+   "stem": "বাংলায় টিএস এলিয়টের কবিতার প্রথম অনুবাদক-",
+   "options": [
+    "রবীন্দ্রনাথ ঠাকুর",
+    "বিষ্ণু দে",
+    "সুধীন্দ্রনাথ দত্ত",
+    "বুদ্ধদেব বসু"
+   ],
+   "answer": 0,
+   "explanation": "প্রশ্নপত্রের প্রকাশিত উত্তর রবীন্দ্রনাথ ঠাকুর। আলাদা কোনো নির্ভরযোগ্য সূত্রে এ তথ্য নিশ্চিত করা যায়নি; অনুবাদকের নাম নিয়ে সূত্রে মতভেদ আছে।",
+   "related": [
+    "বিষ্ণু দে \"এলিঅটের কবিতা\" নামে অনুবাদ বই লিখেছেন।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q028",
+   "order": 28,
+   "subject": "bangla_literature",
+   "topic": "bangla_literature.nazrul",
+   "stem": "‘অগ্নিবীণা’ কাব্যগ্রন্থে সংকলিত প্রথম কবিতা-",
+   "options": [
+    "অগ্রপথিক",
+    "বিদ্রোহী",
+    "প্রলয়োল্লাস",
+    "ধূমকেতু"
+   ],
+   "answer": 2,
+   "explanation": "\"অগ্নিবীণা\" নজরুলের প্রথম কাব্যগ্রন্থ। এর প্রথম কবিতা \"প্রলয়োল্লাস\"; \"বিদ্রোহী\" এই গ্রন্থেরই একটি কবিতা।",
+   "related": [
+    "অগ্নিবীণায় বিদ্রোহী, কামাল পাশা, শাত-ইল-আরব প্রভৃতি কবিতা আছে।",
+    "নজরুল \"বিদ্রোহী কবি\" নামে পরিচিত।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q029",
+   "order": 29,
+   "subject": "bangla_literature",
+   "topic": "bangla_literature.tagore",
+   "stem": "‘শেষের কবিতা’ রবীন্দ্রনাথ রচিত-",
+   "options": [
+    "কবিতার নাম",
+    "গল্প সংকলনের নাম",
+    "উপন্যাসের নাম",
+    "কাব্য সংকলনের নাম"
+   ],
+   "answer": 2,
+   "explanation": "\"শেষের কবিতা\" রবীন্দ্রনাথের উপন্যাস; নাম কবিতার মতো হলেও এটি গদ্যে লেখা। নায়ক অমিত রায়, নায়িকা লাবণ্য।",
+   "related": [
+    "শেষের কবিতার চরিত্র: অমিত, লাবণ্য, কেটি।",
+    "রবীন্দ্রনাথের অন্য উপন্যাস: গোরা, চোখের বালি, ঘরে বাইরে।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q030",
+   "order": 30,
+   "subject": "bangla_language",
+   "topic": "bangla_language.idioms",
+   "stem": "কোন বাক্যে ‘মাথা’ শব্দটি বুদ্ধি অর্থে ব্যবহৃত?",
+   "options": [
+    "তিনিই সমাজের মাথা",
+    "মাথা খাটিয়ে কাজ করবে",
+    "লজ্জায় আমার মাথা কাটা গেল",
+    "মাথা নেই তার মাথা ব্যথা"
+   ],
+   "answer": 1,
+   "explanation": "\"মাথা খাটিয়ে কাজ করবে\" বাক্যে মাথা শব্দের অর্থ বুদ্ধি। বাকি বাক্যে মাথা যথাক্রমে নেতা, মর্যাদা ও মাথাব্যথা অর্থে এসেছে।",
+   "related": [
+    "একই শব্দ বাক্যভেদে ভিন্ন অর্থ দেয়, একে প্রসঙ্গ-অর্থ বলে।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q031",
+   "order": 31,
+   "subject": "bangla_language",
+   "topic": "bangla_language.pratyay",
+   "stem": "কোন শব্দে বিদেশী উপসর্গ ব্যবহৃত হয়েছে?",
+   "options": [
+    "নিখুঁত",
+    "আনমনা",
+    "অবহেলা",
+    "নিমরাজী"
+   ],
+   "answer": 3,
+   "explanation": "\"নিম\" ফারসি উপসর্গ (অর্ধেক অর্থে); তাই নিমরাজী বিদেশি উপসর্গযুক্ত। নিখুঁত, আনমনা ও অবহেলা শব্দে যথাক্রমে নি, আন ও অব বাংলা বা সংস্কৃত উপসর্গ।",
+   "related": [
+    "ফারসি উপসর্গের উদাহরণ: কম (কমজোর), বে (বেহায়া), না (নাখোশ)।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q032",
+   "order": 32,
+   "subject": "bangla_literature",
+   "topic": "bangla_literature.liberation",
+   "stem": "আমার ভাইয়ের রক্তে রাঙানো ২১শে ফেব্রুয়ারি’র রচয়িতা কে?",
+   "options": [
+    "শামসুর রাহমান",
+    "আলতাফ মাহমুদ",
+    "হাসান হাফিজুর রহমান",
+    "আব্দুল গাফ্‌ফার চৌধুরী"
+   ],
+   "answer": 3,
+   "explanation": "\"আমার ভাইয়ের রক্তে রাঙানো একুশে ফেব্রুয়ারি\" গানের গীতিকার আব্দুল গাফফার চৌধুরী। সুর দিয়েছেন আলতাফ মাহমুদ।",
+   "related": [
+    "গানটি ভাষা আন্দোলনের সবচেয়ে পরিচিত গান।",
+    "আব্দুল গাফফার চৌধুরী সাংবাদিক ও কলাম লেখক হিসেবেও পরিচিত।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q033",
+   "order": 33,
+   "subject": "bangla_language",
+   "topic": "bangla_language.misc",
+   "stem": "কোনটি তদ্ভব শব্দ?",
+   "options": [
+    "চাঁদ",
+    "সূর্য",
+    "নক্ষত্র",
+    "গগন"
+   ],
+   "answer": 0,
+   "explanation": "চাঁদ শব্দটি সংস্কৃত চন্দ্র থেকে বদলে এসেছে, তাই তদ্ভব। সূর্য, নক্ষত্র ও গগন সরাসরি সংস্কৃত থেকে আসা তৎসম শব্দ।",
+   "related": [
+    "তদ্ভবের উদাহরণ: মাছ (মৎস্য), হাত (হস্ত)।",
+    "তৎসম শব্দ সংস্কৃত থেকে অপরিবর্তিত।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q034",
+   "order": 34,
+   "subject": "bangla_literature",
+   "topic": "bangla_literature.essay_periodicals",
+   "stem": "বাংলায় কোরআন শরীফের প্রথম অনুবাদক কে?",
+   "options": [
+    "কেশব চন্দ্র সেন",
+    "গিরিশচন্দ্র সেন",
+    "মাওলানা মনিরুজ্জামান ইসলামাবাদী",
+    "মওলানা আকরাম খাঁ"
+   ],
+   "answer": 1,
+   "explanation": "বাংলায় কুরআন শরীফের প্রথম পূর্ণাঙ্গ অনুবাদক গিরিশচন্দ্র সেন, তিনি ব্রাহ্মধর্মের প্রচারক ছিলেন।",
+   "related": [
+    "গিরিশচন্দ্র সেন \"তাপসমালা\" ইত্যাদি গ্রন্থও রচনা করেছেন।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q035",
+   "order": 35,
+   "subject": "math",
+   "topic": "math.number",
+   "stem": "নিচের কোন সংখ্যাটি মৌলিক?",
+   "options": [
+    "৯১",
+    "১৪৩",
+    "৪৭",
+    "৮৭"
+   ],
+   "answer": 2,
+   "explanation": "৯১ = ৭×১৩, ১৪৩ = ১১×১৩, ৮৭ = ৩×২৯ বলে এগুলো যৌগিক। ৪৭ কে ১ ও ৪৭ ছাড়া কিছুতে ভাগ যায় না, তাই মৌলিক।",
+   "related": [
+    "১ মৌলিকও নয়, যৌগিকও নয়।",
+    "২ একমাত্র জোড় মৌলিক সংখ্যা।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q036",
+   "order": 36,
+   "subject": "math",
+   "topic": "math.arithmetic",
+   "stem": "কোনো একটি জিনিস নির্মাতা ২০% লাভে ও খুচরা বিক্রেতা ২০% লাভে বিক্রয় করে। যদি ঐ জিনিসের নির্মাণ খরচ ১০০ টাকা হয় তবে খুচরা মূল্য কত?",
+   "options": [
+    "১৪০ টাকা",
+    "১২০ টাকা",
+    "১৪৪ টাকা",
+    "১২৪ টাকা"
+   ],
+   "answer": 2,
+   "explanation": "নির্মাতার বিক্রয়মূল্য = ১০০ × ১২০/১০০ = ১২০ টাকা। খুচরা বিক্রেতা ২০% লাভে বিক্রি করলে ১২০ × ১২০/১০০ = ১৪৪ টাকা।",
+   "related": [
+    "পরপর দুবার ২০% লাভ মানে ৪৪% লাভ।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q037",
+   "order": 37,
+   "subject": "math",
+   "topic": "math.series",
+   "stem": "১ থেকে ৪৯ পর্যন্ত সংখ্যার গড় কত?",
+   "options": [
+    "২৩",
+    "২৪.৫",
+    "২৫",
+    "২৬.৫"
+   ],
+   "answer": 2,
+   "explanation": "১ থেকে ৪৯ পর্যন্ত সংখ্যার যোগফল = ৪৯×৫০/২ = ১২২৫। সংখ্যা ৪৯টি, তাই গড় = ১২২৫/৪৯ = ২৫।",
+   "related": [
+    "১ থেকে n পর্যন্ত গড় = (n+১)/২।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q038",
+   "order": 38,
+   "subject": "math",
+   "topic": "math.arithmetic",
+   "stem": "টাকায় তিনটি করে আম ক্রয় করে টাকায় ২টি করে বিক্রয় করলে শতকরা কত লাভ হবে?",
+   "options": [
+    "৫০%",
+    "৩৩%",
+    "৩০%",
+    "৩১%"
+   ],
+   "answer": 0,
+   "explanation": "মোট ৬টি আম কিনলে খরচ ২ টাকা, বিক্রি করলে ৩ টাকা। লাভ ১ টাকা, তাই লাভ = ১/২ × ১০০ = ৫০%।",
+   "related": [
+    "লাভ-ক্ষতি সব সময় ক্রয়মূল্যের ওপর শতকরা হিসাব হয়।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q039",
+   "order": 39,
+   "subject": "math",
+   "topic": "math.geometry",
+   "stem": "ত্রিভুজ ABC এর BE=FE=CF। AEC এর ক্ষেত্রফল ৪৮ বর্গফুট হলে, ত্রিভুজ ABC এর ক্ষেত্রফল কত বর্গফুট?",
+   "options": [
+    "৭২",
+    "৬০",
+    "৪৮",
+    "৬৪"
+   ],
+   "answer": 0,
+   "explanation": "BE = EF = FC হলে BC তিন সমান ভাগে বিভক্ত। ত্রিভুজ AEC-এর ভিত্তি EC = দুই ভাগ, তাই ABC = ৪৮ × ৩/২ = ৭২ বর্গফুট (উচ্চতা A থেকে BC পর্যন্ত সমান)।",
+   "related": [
+    "একই উচ্চতার ত্রিভুজের ক্ষেত্রফল ভিত্তির সমানুপাতিক।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "figure",
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q040",
+   "order": 40,
+   "subject": "math",
+   "topic": "math.algebra",
+   "stem": "a + b = 5 এবং a – b = 3 হলে ab এর মান কত?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 2,
+   "explanation": "যোগ করে ২a = ৮, তাই a = ৪; তখন b = ১। অতএব ab = ৪।",
+   "related": [
+    "(a+b)² − (a−b)² = ৪ab হওয়ায় ab = (২৫ − ৯)/৪ = ৪।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q041",
+   "order": 41,
+   "subject": "math",
+   "topic": "math.arithmetic",
+   "stem": "৬০ লিটার কেরোসিন ও পেট্রোলের মিশ্রণের অনুপাত ৭ : ৩। ঐ মিশ্রণে আর কত লিটার পেট্রোল মিশালে অনুপাত ৩ : ৭ হবে?",
+   "options": [
+    "৭০",
+    "৮০",
+    "৯০",
+    "৯৮"
+   ],
+   "answer": 1,
+   "explanation": "কেরোসিন = ৬০ × ৭/১০ = ৪২ লি., পেট্রোল = ১৮ লি.। x লিটার পেট্রোল মেশালে ৪২ : (১৮ + x) = ৩ : ৭, তাই ১৮ + x = ৯৮ এবং x = ৮০।",
+   "related": [
+    "মিশ্রণে অনুপাত বদলালে যেটি স্থির থাকে তার পরিমাণ ধরে হিসাব করতে হয়।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q042",
+   "order": 42,
+   "subject": "math",
+   "topic": "math.number",
+   "stem": "১ হতে ৩০ পর্যন্ত কয়টি মৌলিক সংখ্যা আছে?",
+   "options": [
+    "১১টি",
+    "৮টি",
+    "১০টি",
+    "৯টি"
+   ],
+   "answer": 2,
+   "explanation": "১ থেকে ৩০ পর্যন্ত মৌলিক সংখ্যা: ২, ৩, ৫, ৭, ১১, ১৩, ১৭, ১৯, ২৩, ২৯। মোট ১০টি।",
+   "related": [
+    "১০০ পর্যন্ত মৌলিক সংখ্যা ২৫টি।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q043",
+   "order": 43,
+   "subject": "math",
+   "topic": "math.number",
+   "stem": "দুটি সংখ্যার গুণফল ১৫৩৬। সংখ্যা দুটোর ল.সা.গু ৯৬ হলে গ.সা.গু কত?",
+   "options": [
+    "১৬",
+    "২৪",
+    "৩২",
+    "১২"
+   ],
+   "answer": 0,
+   "explanation": "দুই সংখ্যার গুণফল = ল.সা.গু × গ.সা.গু। তাই গ.সা.গু = ১৫৩৬ ÷ ৯৬ = ১৬।",
+   "related": [
+    "দুই সংখ্যার ক্ষেত্রে a×b = ল.সা.গু × গ.সা.গু।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q044",
+   "order": 44,
+   "subject": "math",
+   "topic": "math.arithmetic",
+   "stem": "সরল সুদের হার শতকরা কত টাকা হলে যে কোনো মূলধন ৮ বছরে সুদে-আসলে তিনগুণ হবে?",
+   "options": [
+    "১২.৫০ টাকা",
+    "২০ টাকা",
+    "২৫ টাকা",
+    "১৫ টাকা"
+   ],
+   "answer": 2,
+   "explanation": "সুদে-আসলে তিনগুণ মানে সুদ = ২ × মূলধন। P × r × ৮/১০০ = ২P, তাই r = ২৫%।",
+   "related": [
+    "সরল সুদ = P × r × t/১০০।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q045",
+   "order": 45,
+   "subject": "math",
+   "topic": "math.arithmetic",
+   "stem": "চিনির মূল্য ২৫% বৃদ্ধি পাওয়াতে একটি পরিবার চিনি খাওয়া এমনিভাবে কমালো যে চিনি বাবদ ব্যয় বৃদ্ধি পেল না। ঐ পরিবারে চিনি খাওয়ার খরচ শতকরা কত কমিয়েছিল।",
+   "options": [
+    "২২%",
+    "২৫%",
+    "২০%",
+    "৩০%"
+   ],
+   "answer": 2,
+   "explanation": "দাম ১০০ থেকে ১২৫ হলে ব্যয় অপরিবর্তিত রাখতে ভোগ ১০০ থেকে ১০০ × ১০০/১২৫ = ৮০ হতে হবে। হ্রাস = ২০%।",
+   "related": [
+    "দাম a% বাড়লে ব্যয় স্থির রাখতে ভোগ কমে a/(১০০+a) × ১০০ %।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q046",
+   "order": 46,
+   "subject": "math",
+   "topic": "math.geometry",
+   "stem": "ত্রিভুজের একটি কোণ এর অপর দুটি কোণের সমষ্টির সমান হলে ত্রিভুজটি-",
+   "options": [
+    "সমকোণী",
+    "স্থুলকোণী",
+    "সমবাহু",
+    "সূক্ষ্মকোণী"
+   ],
+   "answer": 0,
+   "explanation": "একটি কোণ অপর দুটির সমষ্টির সমান হলে ঐ কোণ = ১৮০° ÷ ২ = ৯০°। তাই ত্রিভুজটি সমকোণী।",
+   "related": [
+    "ত্রিভুজের তিন কোণের সমষ্টি ১৮০°।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q047",
+   "order": 47,
+   "subject": "math",
+   "topic": "math.geometry",
+   "stem": "সমবাহু ত্রিভুজের বাহুর দৈর্ঘ্য যদি ‘a’ হয় তবে ক্ষেত্রফল হবে –",
+   "options": [
+    "√3a²/4",
+    "√(3/2 a²)",
+    "√(3/4 a²)",
+    "√(1/2 a)²"
+   ],
+   "answer": 0,
+   "explanation": "সমবাহু ত্রিভুজের উচ্চতা (√৩/২)a, ক্ষেত্রফল = ½ × a × (√৩/২)a = (√৩/৪)a²।",
+   "related": [
+    "সমবাহু ত্রিভুজের পরিসীমা ৩a।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q048",
+   "order": 48,
+   "subject": "math",
+   "topic": "math.arithmetic",
+   "stem": "(.1×.01×.001)/(.2×.02×.002)- এর মান কত?",
+   "options": [
+    "180",
+    "1800",
+    "18000",
+    "1/8"
+   ],
+   "answer": 3,
+   "explanation": "ভাজ্যের মান ০.১×০.০১×০.০০১ এবং ভাজকের মান ০.২×০.০২×০.০০২; প্রতিটি উপাদান ২ গুণ, তাই ভাজক = ভাজ্য × ৮। অতএব মান ১/৮।",
+   "related": [
+    "দশমিকের গুণে দশমিকের ঘর যোগ হয়।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q049",
+   "order": 49,
+   "subject": "math",
+   "topic": "math.algebra",
+   "stem": "যদি (x – 5)(a + x) = x2 – 25 হয় তবে a এর মান কত?",
+   "options": [
+    "– 5",
+    "5",
+    "25",
+    "– 25"
+   ],
+   "answer": 1,
+   "explanation": "x² − ২৫ = (x − ৫)(x + ৫)। সুতরাং (x − ৫)(a + x) = (x − ৫)(x + ৫) থেকে a = ৫।",
+   "related": [
+    "a² − b² = (a + b)(a − b)।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q050",
+   "order": 50,
+   "subject": "math",
+   "topic": "math.algebra",
+   "stem": "a + b + c = 0 হলে a3+b3+c3 এর মান কত?",
+   "options": [
+    "abc",
+    "3abc",
+    "6abc",
+    "9abc"
+   ],
+   "answer": 1,
+   "explanation": "a + b + c = ০ হলে a³ + b³ + c³ = ৩abc। কারণ a³ + b³ + c³ − ৩abc = (a+b+c)(a²+b²+c²−ab−bc−ca) = ০।",
+   "related": [
+    "সূত্রটির বিপরীতও খাটে: a³+b³+c³ = ৩abc হলে a+b+c = ০ অথবা a = b = c।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q051",
+   "order": 51,
+   "subject": "bangladesh_affairs",
+   "topic": "bangladesh_affairs.liberation_war",
+   "stem": "বাংলাদেশ গণপ্রজাতন্ত্রের ঘোষণা হয়-",
+   "options": [
+    "১০ এপ্রিল ১৯৭১",
+    "২৬ মার্চ ১৯৭১",
+    "১১ এপ্রিল ১৯৭১",
+    "১০ জানুয়ারি ১৯৭২"
+   ],
+   "answer": 0,
+   "explanation": "১০ এপ্রিল ১৯৭১ তারিখে মুজিবনগর সরকার গঠনের ঘোষণা দিয়ে স্বাধীনতার ঘোষণাপত্র জারি হয়, তাতে বাংলাদেশকে গণপ্রজাতন্ত্র হিসেবে ঘোষণা করা হয়। শপথ নেয় ১৭ এপ্রিল মেহেরপুরের বৈদ্যনাথতলায়।",
+   "related": [
+    "১৭ এপ্রিল মুজিবনগর সরকারের শপথ গ্রহণ।",
+    "প্রথম রাষ্ট্রপতি বঙ্গবন্ধু, তাঁর অনুপস্থিতিতে উপরাষ্ট্রপতি সৈয়দ নজরুল ইসলাম ভারপ্রাপ্ত।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q052",
+   "order": 52,
+   "subject": "bangladesh_affairs",
+   "topic": "bangladesh_affairs.constitution",
+   "stem": "গণপ্রজাতন্ত্রী বাংলাদেশের সংবিধান প্রবর্তিত হয় –",
+   "options": [
+    "১৭ এপ্রিল ১৯৯১",
+    "১৬ ডিসেম্বর ১৯৭২",
+    "৭ মার্চ ১৯৭১",
+    "২৬ মার্চ ১৯৭৩"
+   ],
+   "answer": 1,
+   "explanation": "গণপরিষদ ১৯৭২ সালের ৪ নভেম্বর সংবিধান গ্রহণ করে এবং এটি কার্যকর হয় ১৬ ডিসেম্বর ১৯৭২, বিজয় দিবসে।",
+   "related": [
+    "সংবিধান গৃহীত হয় ৪ নভেম্বর ১৯৭২।",
+    "সংবিধান বাংলাদেশের সর্বোচ্চ আইন।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q053",
+   "order": 53,
+   "subject": "bangladesh_affairs",
+   "topic": "bangladesh_affairs.ancient_medieval",
+   "stem": "বিখ্যাত সাধক শাহ সুলতান বলখীর মাজার কোথায়?",
+   "options": [
+    "মহাস্থানগড়ে",
+    "শাহজাদপুরে",
+    "নেত্রকোনায়",
+    "রামপালে"
+   ],
+   "answer": 0,
+   "explanation": "সাধক শাহ সুলতান বলখীর মাজার বগুড়ার মহাস্থানগড়ে। প্রাচীন পুণ্ড্রনগর এখানেই ছিল।",
+   "related": [
+    "মহাস্থানগড় প্রাচীন পুণ্ড্রবর্ধন।",
+    "মহাস্থান বগুড়া জেলায় করতোয়া নদীর তীরে।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q054",
+   "order": 54,
+   "subject": "bangladesh_affairs",
+   "topic": "bangladesh_affairs.culture",
+   "stem": "বাংলাদেশের লোকশিল্প জাদুঘর কোথায় অবস্থিত?",
+   "options": [
+    "চট্টগ্রামে",
+    "বগুড়ায়",
+    "সোনারগাঁওয়ে",
+    "রামপালে"
+   ],
+   "answer": 2,
+   "explanation": "বাংলাদেশ লোক ও কারুশিল্প ফাউন্ডেশনের লোকশিল্প জাদুঘর নারায়ণগঞ্জের সোনারগাঁওয়ে। এখানে লোকজ শিল্পকর্ম সংরক্ষিত আছে।",
+   "related": [
+    "সোনারগাঁও প্রাচীন বাংলার রাজধানী ছিল।",
+    "জাদুঘরটির সঙ্গে শিল্পাচার্য জয়নুল আবেদিনের নাম যুক্ত।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q055",
+   "order": 55,
+   "subject": "bangladesh_affairs",
+   "topic": "bangladesh_affairs.british",
+   "stem": "বাংলায় ইউরোপীয় বণিকদের মধ্যে বাণিজ্যের উদ্দেশ্যে প্রথম এসেছিল-",
+   "options": [
+    "ইংরেজরা",
+    "ওলন্দাজরা",
+    "ফরাসিরা",
+    "পর্তুগিজরা"
+   ],
+   "answer": 3,
+   "explanation": "ইউরোপীয় বণিকদের মধ্যে পর্তুগিজরাই প্রথম বাংলায় আসে। পরে এসেছে ওলন্দাজ, ইংরেজ, ফরাসি ও দিনেমার।",
+   "related": [
+    "ইউরোপীয় বণিকদের আগমনের ক্রম: পর্তুগিজ, ওলন্দাজ, ইংরেজ, দিনেমার, ফরাসি।",
+    "পর্তুগিজদের প্রধান ঘাঁটি ছিল চট্টগ্রাম।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q056",
+   "order": 56,
+   "subject": "bangladesh_affairs",
+   "topic": "bangladesh_affairs.ancient_medieval",
+   "stem": "বাংলা নববর্ষ পহেলা বৈশাখ চালু করেছিলেন-",
+   "options": [
+    "লক্ষ্মণ সেন",
+    "ইলিয়াস শাহ",
+    "আকবর",
+    "বিজয় সেন"
+   ],
+   "answer": 2,
+   "explanation": "বাংলা সন চালু করেন মুঘল সম্রাট আকবর। কর আদায়ের সুবিধার জন্য ফসলি সন হিসেবে এটি তৈরি হয়।",
+   "related": [
+    "বাংলা সনের গণনা আকবরের সময় শুরু।",
+    "আকবরের সভাসদ ফতেহউল্লাহ সিরাজী সন গণনায় যুক্ত ছিলেন।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q057",
+   "order": 57,
+   "subject": "bangladesh_affairs",
+   "topic": "bangladesh_affairs.ancient_medieval",
+   "stem": "পাহাড়পুরের বৌদ্ধ বিহারটি কি নামে পরিচিত ছিল?",
+   "options": [
+    "সোমপুর বিহার",
+    "ধর্মপাল বিহার",
+    "জগদ্দল বিহার",
+    "শ্রী বিহার"
+   ],
+   "answer": 0,
+   "explanation": "পাহাড়পুরের বৌদ্ধ বিহারের পুরনো নাম সোমপুর মহাবিহার। পাল সম্রাট ধর্মপাল এটি নির্মাণ করেন।",
+   "related": [
+    "পাহাড়পুর নওগাঁ জেলার বদলগাছি উপজেলায়।",
+    "সোমপুর বিহার ইউনেস্কো বিশ্ব ঐতিহ্য স্থান।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q058",
+   "order": 58,
+   "subject": "bangladesh_affairs",
+   "topic": "bangladesh_affairs.economy",
+   "stem": "বাংলাদেশে চীনামাটির সন্ধান পাওয়া গেছে-",
+   "options": [
+    "বিজয়পুরে",
+    "রানীগঞ্জে",
+    "টেকেরহাটে",
+    "বিয়ানী বাজারে"
+   ],
+   "answer": 0,
+   "explanation": "বাংলাদেশে চীনামাটির প্রধান খনি নেত্রকোনার বিজয়পুরে। সাদা মাটি নামে পরিচিত এই মাটি সিরামিকে লাগে।",
+   "related": [
+    "বিজয়পুর নেত্রকোনা জেলার দুর্গাপুর উপজেলায়।",
+    "চীনামাটি সিরামিক শিল্পের কাঁচামাল।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q059",
+   "order": 59,
+   "subject": "bangladesh_affairs",
+   "topic": "bangladesh_affairs.british",
+   "stem": "ঢাকা বিশ্ববিদ্যালয় প্রতিষ্ঠিত হয়-",
+   "options": [
+    "১৮৯৭ সালে",
+    "১৯০২ সালে",
+    "১৯২১ সালে",
+    "১৯০৫ সালে"
+   ],
+   "answer": 2,
+   "explanation": "ঢাকা বিশ্ববিদ্যালয় ১৯২১ সালে প্রতিষ্ঠিত হয়। এটি ১৯১১ সালের বঙ্গভঙ্গ রদের পর পূর্ববাংলার জন্য দেওয়া ক্ষতিপূরণের ফল হিসেবে প্রতিষ্ঠিত।",
+   "related": [
+    "ঢাকা বিশ্ববিদ্যালয় প্রতিষ্ঠার সময় এর প্রথম উপাচার্য ছিলেন স্যার পি. জে. হার্টগ।",
+    "এটি বাংলাদেশের প্রাচীনতম পাবলিক বিশ্ববিদ্যালয়।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q060",
+   "order": 60,
+   "subject": "bangladesh_affairs",
+   "topic": "bangladesh_affairs.culture",
+   "stem": "ঢাকার বিখ্যাত তারা মসজিদ তৈরি করেন-",
+   "options": [
+    "শায়েস্তা খান",
+    "নওয়াব সলিমুল্লাহ",
+    "মির্জা আহমেদ খান",
+    "খান সাহেব আবুল হাসনাত"
+   ],
+   "answer": 2,
+   "explanation": "ঢাকার তারা মসজিদ মির্জা গোলাম পীর (মির্জা আহমদ জান) নির্মাণ করেন বলে প্রচলিত। পরে এতে চীনামাটির তারার নকশা বসানো হয়।",
+   "related": [
+    "তারা মসজিদ চীনামাটির তারার নকশার জন্য বিখ্যাত।",
+    "মসজিদটি আর্মানিটোলায় অবস্থিত।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q061",
+   "order": 61,
+   "subject": "bangladesh_affairs",
+   "topic": "bangladesh_affairs.economy",
+   "stem": "পাখি ছাড়া ‘বলাকা’ ও ‘দোয়েল’ নামে পরিচিত হচ্ছে-",
+   "options": [
+    "দু’টি উন্নত জাতের গমশস্য",
+    "দু’টি উন্নত জাতের ধানশস্য",
+    "দু’টি উন্নত জাতের ভুট্টাশস্য",
+    "দু’টি উন্নত জাতের ইক্ষু"
+   ],
+   "answer": 0,
+   "explanation": "বলাকা ও দোয়েল উন্নত জাতের গমের নাম। দুটোই কৃষি গবেষণায় উদ্ভাবিত, পাখির নামে নাম রাখা হয়েছে।",
+   "related": [
+    "উন্নত গমের নাম: কাঞ্চন, সোনালিকা, আকবর, বলাকা, দোয়েল।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q062",
+   "order": 62,
+   "subject": "bangladesh_affairs",
+   "topic": "bangladesh_affairs.economy",
+   "stem": "অগ্নিশ্বর’, ‘কানাইবাঁসি’, ‘মোহনবাঁশী’ ও ‘বীটজবা’ কি জাতীয় ফলের নাম?",
+   "options": [
+    "পেয়ারা",
+    "কলা",
+    "পেঁপে",
+    "জামরুল"
+   ],
+   "answer": 1,
+   "explanation": "অগ্নিশ্বর, কানাইবাঁশি, মোহনবাঁশি ও বীটজবা কলার জাত। বাংলাদেশে চাষ হওয়া কলার নানা জাত রয়েছে।",
+   "related": [
+    "সবরি, চম্পা ও অগ্নিশ্বর পরিচিত কলার জাত।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q063",
+   "order": 63,
+   "subject": "bangladesh_affairs",
+   "topic": "bangladesh_affairs.british",
+   "stem": "বাংলায় চিরস্থায়ী বন্দোবস্ত প্রথা প্রবর্তন করা হয় কোন সালে?",
+   "options": [
+    "১৭০০ সালে",
+    "১৭৭২ সালে",
+    "১৭৬৫ সালে",
+    "১৭৯৩ সালে"
+   ],
+   "answer": 3,
+   "explanation": "লর্ড কর্নওয়ালিস ১৭৯৩ সালে চিরস্থায়ী বন্দোবস্ত চালু করেন। এতে জমিদারেরা স্থায়ী খাজনার বিনিময়ে জমির মালিক হন।",
+   "related": [
+    "এটি জমিদার শ্রেণি সৃষ্টি করে।",
+    "ঔপনিবেশিক ভূমিব্যবস্থার ভিত্তি এ আইনেই।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q064",
+   "order": 64,
+   "subject": "bangladesh_affairs",
+   "topic": "bangladesh_affairs.ancient_medieval",
+   "stem": "কোন মুঘল সম্রাট বাংলার নাম দেন ‘জান্নাতাবাদ’?",
+   "options": [
+    "বাবর",
+    "হুমায়ুন",
+    "আকবর",
+    "জাহাঙ্গীর"
+   ],
+   "answer": 1,
+   "explanation": "মুঘল সম্রাট হুমায়ুন গৌড় জয়ের পর গৌড়ের নাম দেন জান্নাতাবাদ। তিনি শেরশাহর কাছে পরাজিত হয়ে ক্ষমতা হারান।",
+   "related": [
+    "হুমায়ুনের প্রতিপক্ষ ছিলেন শেরশাহ সুর।",
+    "গৌড় মালদহ অঞ্চলে ছিল।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q065",
+   "order": 65,
+   "subject": "bangladesh_affairs",
+   "topic": "bangladesh_affairs.british",
+   "stem": "উপমহাদেশীয়দের মধ্যে ঢাকা বিশ্ববিদ্যালয়ের প্রথম ভাইস চ্যান্সেলর-",
+   "options": [
+    "ড. রমেশচন্দ্র মজুমদার",
+    "ড. মাহমুদ হাসান",
+    "ড. সৈয়দ মোয়াজ্জেম হোসেন",
+    "স্যার এ. এফ. রহমান"
+   ],
+   "answer": 3,
+   "explanation": "স্যার এ. এফ. রহমান (আবদুর রহমান) উপমহাদেশীয়দের মধ্যে ঢাকা বিশ্ববিদ্যালয়ের প্রথম উপাচার্য ছিলেন। প্রথম উপাচার্য ছিলেন ইংরেজ হার্টগ।",
+   "related": [
+    "প্রথম উপাচার্য স্যার পি. জে. হার্টগ।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q066",
+   "order": 66,
+   "subject": "bangladesh_affairs",
+   "topic": "bangladesh_affairs.culture",
+   "stem": "১৯৮৮ সালের সিউল অলিম্পিকে বাংলাদেশের কোন ভাস্করের শিল্পকর্ম প্রদর্শনীতে স্থান পায়?",
+   "options": [
+    "শামীম সিকদার",
+    "সৈয়দ আব্দুল্লাহ খালেদ",
+    "হামিদুজ্জামান খান",
+    "আবদুস সুলতান"
+   ],
+   "answer": 2,
+   "explanation": "হামিদুজ্জামান খান বাংলাদেশের বিশিষ্ট ভাস্কর। ১৯৮৮ সালের সিউল অলিম্পিকের প্রদর্শনীতে তাঁর শিল্পকর্ম স্থান পায়।",
+   "related": [
+    "\"অপরাজেয় বাংলা\" ভাস্কর্যের স্রষ্টা সৈয়দ আব্দুল্লাহ খালেদ।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q067",
+   "order": 67,
+   "subject": "bangladesh_affairs",
+   "topic": "bangladesh_affairs.ancient_medieval",
+   "stem": "ঢাকায় সর্বপ্রথম কবে বাংলার রাজধানী স্থাপিত হয়?",
+   "options": [
+    "১২০৬ খ্রিঃ",
+    "১৩১০ খ্রিঃ",
+    "১৫২৬ খ্রিঃ",
+    "১৬১০ খ্রিঃ"
+   ],
+   "answer": 3,
+   "explanation": "মুঘল সুবাদার ইসলাম খান ১৬১০ সালে ঢাকাকে বাংলার প্রদেশের রাজধানী করেন। ঢাকা তখন জাহাঙ্গীরনগর নামে পরিচিত হয়।",
+   "related": [
+    "ইসলাম খান চিশতি জাহাঙ্গীরের সুবাদার ছিলেন।",
+    "ঢাকা পরে জাহাঙ্গীরনগর নামেও পরিচিত ছিল।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q068",
+   "order": 68,
+   "subject": "bangladesh_affairs",
+   "topic": "bangladesh_affairs.geography",
+   "stem": "‘পূর্বাশা’ দ্বীপের অপর নাম-",
+   "options": [
+    "নিঝুম দ্বীপ",
+    "সেন্টমার্টিন দ্বীপ",
+    "দক্ষিণ তালপট্টি দ্বীপ",
+    "কুতুবদিয়া দ্বীপ"
+   ],
+   "answer": 2,
+   "explanation": "পূর্বাশা দ্বীপের অপর নাম দক্ষিণ তালপট্টি, যা নিয়ে ভারত ও বাংলাদেশের মধ্যে বিরোধ ছিল। দ্বীপটি এখন সমুদ্রে বিলীন।",
+   "related": [
+    "দ্বীপটি বঙ্গোপসাগরে হাড়িয়াভাঙ্গা নদীর মোহনায়।",
+    "ভারত একে নিউমুর নামে ডাকত।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q069",
+   "order": 69,
+   "subject": "international_affairs",
+   "topic": "international_affairs.organizations",
+   "stem": "সার্ক-এর প্রথম শীর্ষ বৈঠক অনুষ্ঠিত হয়-",
+   "options": [
+    "১৯৮৪ সালে",
+    "১৯৮৭ সালে",
+    "১৯৮৫ সালে",
+    "১৯৮৬ সালে"
+   ],
+   "answer": 2,
+   "explanation": "সার্কের প্রথম শীর্ষ সম্মেলন ঢাকায় ১৯৮৫ সালের ডিসেম্বরে অনুষ্ঠিত হয়। এতে সার্ক সনদ গৃহীত হয়।",
+   "related": [
+    "সার্ক প্রতিষ্ঠার প্রস্তাবক জিয়াউর রহমান।",
+    "সার্কের সচিবালয় কাঠমান্ডুতে।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q070",
+   "order": 70,
+   "subject": "bangladesh_affairs",
+   "topic": "bangladesh_affairs.liberation_war",
+   "stem": "আরব রাষ্ট্রগুলোর মধ্যে কোনটি বাংলাদেশকে প্রথম স্বীকৃতি দেয়?",
+   "options": [
+    "ইরাক",
+    "আলজেরিয়া",
+    "সৌদি আরব",
+    "জর্ডান"
+   ],
+   "answer": 0,
+   "explanation": "আরব দেশগুলোর মধ্যে ইরাক প্রথম বাংলাদেশকে স্বীকৃতি দেয়। এর পর অন্য দেশগুলো স্বীকৃতি দিয়েছে।",
+   "related": [
+    "ভুটান বাংলাদেশকে প্রথম স্বীকৃতি দেয়, ভারত দ্বিতীয়।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q071",
+   "order": 71,
+   "subject": "international_affairs",
+   "topic": "international_affairs.organizations",
+   "stem": "পিএলও-এর সদর দপ্তর-",
+   "options": [
+    "তিউনিস",
+    "ফিলিস্তিন",
+    "বেনগাজি",
+    "মরক্কো"
+   ],
+   "answer": 0,
+   "explanation": "পিএলও-র সদর দপ্তর ১৯৯০ সালে তিউনিসে ছিল (লেবানন থেকে সরিয়ে)। প্রকাশিত উত্তর \"ফিলিস্তিন\" ছিল, কিন্তু তা শহর নয়; নির্ভুল উত্তর তিউনিস।",
+   "related": [
+    "পিএলও ফিলিস্তিনিদের প্রতিনিধিত্বকারী সংগঠন।",
+    "ইয়াসির আরাফাত পিএলওর নেতা ছিলেন।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "disputed",
+    "outdated",
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q072",
+   "order": 72,
+   "subject": "international_affairs",
+   "topic": "international_affairs.un",
+   "stem": "জাতিসংঘের প্রথম মহাসচিব ছিলেন-",
+   "options": [
+    "উ থান্ট",
+    "ট্রিগভেলি",
+    "দ্যাগ হ্যামারশোল্ড",
+    "কুট ওয়াল্ডহেইম"
+   ],
+   "answer": 1,
+   "explanation": "জাতিসংঘের প্রথম মহাসচিব নরওয়ের ট্রিগভে লি। দ্বিতীয় মহাসচিব ছিলেন দ্যাগ হ্যামারশোল্ড।",
+   "related": [
+    "দ্যাগ হ্যামারশোল্ড দ্বিতীয় মহাসচিব।",
+    "উ থান্ট তৃতীয় মহাসচিব।"
+   ],
+   "sources": [
+    {
+     "title": "United Nations",
+     "url": "https://www.un.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q073",
+   "order": 73,
+   "subject": "international_affairs",
+   "topic": "international_affairs.un",
+   "stem": "নিরাপত্তা পরিষদের এশীয় আসনে বাংলাদেশের প্রতিদ্বন্দ্বী ছিল-",
+   "options": [
+    "ফিলিপাইন",
+    "জাপান",
+    "ইন্দোনেশিয়া",
+    "থাইল্যান্ড"
+   ],
+   "answer": 1,
+   "explanation": "নিরাপত্তা পরিষদের এশীয় অস্থায়ী আসনের নির্বাচনে বাংলাদেশ জাপানকে হারিয়ে সদস্য হয়। প্রকাশিত উত্তর জাপান।",
+   "related": [],
+   "sources": [
+    {
+     "title": "United Nations",
+     "url": "https://www.un.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q074",
+   "order": 74,
+   "subject": "international_affairs",
+   "topic": "international_affairs.un",
+   "stem": "সাধারণ পরিষদের নিয়মিত অধিবেশন শুরু হয়-",
+   "options": [
+    "সেপ্টেম্বর মাসের তৃতীয় মঙ্গলবার",
+    "সেপ্টেম্বর মাসের প্রথম সোমবার",
+    "সেপ্টেম্বর মাসের দ্বিতীয় বুধবার",
+    "সেপ্টেম্বর মাসের চতুর্থ মঙ্গলবার"
+   ],
+   "answer": 0,
+   "explanation": "সাধারণ পরিষদের নিয়মিত অধিবেশন প্রতি বছর সেপ্টেম্বরের তৃতীয় মঙ্গলবার শুরু হয়।",
+   "related": [
+    "সাধারণ পরিষদে প্রতি সদস্যের একটি ভোট।",
+    "পরিষদের সদর দপ্তর নিউইয়র্ক।"
+   ],
+   "sources": [
+    {
+     "title": "United Nations",
+     "url": "https://www.un.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q075",
+   "order": 75,
+   "subject": "international_affairs",
+   "topic": "international_affairs.un",
+   "stem": "বর্তমানে জাতিসংঘের সদস্য সংখ্যা-",
+   "options": [
+    "১৫৬",
+    "১৫৭",
+    "১৫৮",
+    "১৯৩"
+   ],
+   "answer": 3,
+   "explanation": "বর্তমানে জাতিসংঘের সদস্য ১৯৩টি। সময়ের সঙ্গে এই সংখ্যা বেড়েছে, তাই প্রশ্নপত্রের সময়ের সংখ্যা ভিন্ন ছিল।",
+   "related": [
+    "জাতিসংঘের সর্বশেষ সদস্য দক্ষিণ সুদান।",
+    "সদস্য সংখ্যা সময়ের সঙ্গে বদলায়।"
+   ],
+   "sources": [
+    {
+     "title": "United Nations",
+     "url": "https://www.un.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "outdated",
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q076",
+   "order": 76,
+   "subject": "international_affairs",
+   "topic": "international_affairs.organizations",
+   "stem": "ইসলামী সম্মেলন সংস্থার সচিবালয় অবস্থিত-",
+   "options": [
+    "রিয়াদ",
+    "জেদ্দা",
+    "দামেস্ক",
+    "মক্কা"
+   ],
+   "answer": 1,
+   "explanation": "ইসলামী সম্মেলন সংস্থার (ওআইসি) সচিবালয় সৌদি আরবের জেদ্দায়। সংস্থাটির এখনকার নাম ইসলামি সহযোগিতা সংস্থা।",
+   "related": [
+    "ওআইসি ১৯৬৯ সালে প্রতিষ্ঠিত।",
+    "ওআইসির নতুন নাম ইসলামি সহযোগিতা সংস্থা।"
+   ],
+   "sources": [
+    {
+     "title": "বাংলাপিডিয়া",
+     "url": "https://bn.banglapedia.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q077",
+   "order": 77,
+   "subject": "international_affairs",
+   "topic": "international_affairs.history",
+   "stem": "যে দেশ এসডিআই প্রতিরক্ষা কর্মসূচী গ্রহণ করেছে-",
+   "options": [
+    "ব্রিটেন",
+    "ফ্রান্স",
+    "যুক্তরাষ্ট্র",
+    "রাশিয়া"
+   ],
+   "answer": 2,
+   "explanation": "এসডিআই (Strategic Defense Initiative) যুক্তরাষ্ট্রের প্রতিরক্ষা কর্মসূচি, জনপ্রিয় নাম \"স্টার ওয়ার্স\"। প্রেসিডেন্ট রিগ্যান এটি ঘোষণা করেন।",
+   "related": [
+    "এসডিআই মহাকাশভিত্তিক ক্ষেপণাস্ত্র প্রতিরক্ষা পরিকল্পনা।"
+   ],
+   "sources": [
+    {
+     "title": "Encyclopaedia Britannica",
+     "url": "https://www.britannica.com/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q078",
+   "order": 78,
+   "subject": "international_affairs",
+   "topic": "international_affairs.countries",
+   "stem": "ব্রিটেনের প্রশাসনিক সদর দপ্তরকে বলা হয়-",
+   "options": [
+    "ওয়েস্ট মিনিস্টার অ্যাবে",
+    "হোয়াইট হল",
+    "মার্বেল চার্চ",
+    "বুশ হাউজ"
+   ],
+   "answer": 1,
+   "explanation": "ব্রিটেনের সরকারি প্রশাসনের সদর দপ্তরকে হোয়াইট হল বলা হয়। ওয়েস্টমিনস্টার সংসদ ভবনের নাম।",
+   "related": [
+    "ব্রিটিশ প্রধানমন্ত্রীর বাসভবন ১০ ডাউনিং স্ট্রিট।",
+    "হোয়াইট হল লন্ডনে।"
+   ],
+   "sources": [
+    {
+     "title": "Encyclopaedia Britannica",
+     "url": "https://www.britannica.com/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q079",
+   "order": 79,
+   "subject": "international_affairs",
+   "topic": "international_affairs.history",
+   "stem": "দ্বিতীয় মহাযুদ্ধে জার্মানি আত্মসমর্পণ করে ________।",
+   "options": [
+    "১৯৪২ সালের নভেম্বর মাসে",
+    "১৯৪৩ সালের ফেব্রুয়ারি মাসে",
+    "১৯৪৫ সালের এপ্রিল মাসে",
+    "১৯৪৫ সালের সেপ্টেম্বর মাসে"
+   ],
+   "answer": 2,
+   "explanation": "এই প্রশ্ন বাতিল হয়েছিল, কারণ জার্মানি ১৯৪৫ সালের মে মাসে আত্মসমর্পণ করে, যা অপশনগুলোর কোনোটিতে নেই।",
+   "related": [
+    "ইউরোপে যুদ্ধ শেষ হয় ১৯৪৫ সালের মে মাসে জার্মানির আত্মসমর্পণে।"
+   ],
+   "sources": [
+    {
+     "title": "Encyclopaedia Britannica",
+     "url": "https://www.britannica.com/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "cancelled",
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q080",
+   "order": 80,
+   "subject": "international_affairs",
+   "topic": "international_affairs.history",
+   "stem": "কঙ্গোকে বিদেশী শাসন থেকে মুক্ত করার লড়াইয়ে চিরস্থায়ী নাম-",
+   "options": [
+    "কাশাভুবু",
+    "প্যাট্রিক লুমুম্বা",
+    "শোম্বে",
+    "মবুতু"
+   ],
+   "answer": 1,
+   "explanation": "প্যাট্রিস লুমুম্বা কঙ্গোর স্বাধীনতা সংগ্রামের নেতা এবং স্বাধীন কঙ্গোর প্রথম প্রধানমন্ত্রী। তাঁকে হত্যা করা হয়।",
+   "related": [
+    "কাশাভুবু কঙ্গোর প্রথম রাষ্ট্রপতি।",
+    "মবুতু ও শোম্বে কঙ্গোর রাজনীতিতে প্রভাবশালী ছিলেন।"
+   ],
+   "sources": [
+    {
+     "title": "Encyclopaedia Britannica",
+     "url": "https://www.britannica.com/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q081",
+   "order": 81,
+   "subject": "international_affairs",
+   "topic": "international_affairs.history",
+   "stem": "হিরোশিমায় এটম বোমা ফেলা হয়েছিল-",
+   "options": [
+    "১৯৪৫ সালের আগস্ট মাসে",
+    "১৯৪৫ সালের মে মাসে",
+    "১৯৪৪ সালের সেপ্টেম্বর মাসে",
+    "১৯৪৪ সালের আগস্ট মাসে"
+   ],
+   "answer": 0,
+   "explanation": "যুক্তরাষ্ট্র ১৯৪৫ সালের আগস্টে হিরোশিমায় প্রথম পরমাণু বোমা ফেলে। তিন দিন পর নাগাসাকিতে দ্বিতীয় বোমা ফেলা হয়।",
+   "related": [
+    "হিরোশিমায় বোমার নাম \"লিটল বয়\"।",
+    "বোমা হামলার পর জাপান আত্মসমর্পণ করে।"
+   ],
+   "sources": [
+    {
+     "title": "Encyclopaedia Britannica",
+     "url": "https://www.britannica.com/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q082",
+   "order": 82,
+   "subject": "international_affairs",
+   "topic": "international_affairs.organizations",
+   "stem": "আইএমএফ-এর সদর দপ্তর কোথায়?",
+   "options": [
+    "ওয়াশিংটন",
+    "মস্কো",
+    "লন্ডন",
+    "নিউইয়র্ক"
+   ],
+   "answer": 0,
+   "explanation": "আইএমএফ-এর সদর দপ্তর যুক্তরাষ্ট্রের রাজধানী ওয়াশিংটন ডি.সি.-তে। বিশ্বব্যাংকের সদর দপ্তরও এখানে।",
+   "related": [
+    "আইএমএফ জাতিসংঘের বিশেষায়িত সংস্থা।",
+    "বিশ্বব্যাংকের সদর দপ্তর ওয়াশিংটনে।"
+   ],
+   "sources": [
+    {
+     "title": "United Nations",
+     "url": "https://www.un.org/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q083",
+   "order": 83,
+   "subject": "international_affairs",
+   "topic": "international_affairs.history",
+   "stem": "নিকারাগুয়ায় যে বিদ্রোহীদের যুক্তরাষ্ট্র সমর্থন করে তার নাম-",
+   "options": [
+    "ইউনিটা",
+    "সান্ডিনিস্টা",
+    "কন্ট্রা",
+    "সোয়াপো"
+   ],
+   "answer": 2,
+   "explanation": "নিকারাগুয়ায় যুক্তরাষ্ট্র কন্ট্রা নামের সরকারবিরোধী বিদ্রোহীদের সমর্থন দেয়। সান্দিনিস্তা ছিল সরকার-পক্ষ।",
+   "related": [
+    "সান্দিনিস্তা ফ্রন্ট নিকারাগুয়ার সরকারে ছিল।",
+    "ইউনিটা অ্যাঙ্গোলার বিদ্রোহী গোষ্ঠী।"
+   ],
+   "sources": [
+    {
+     "title": "Encyclopaedia Britannica",
+     "url": "https://www.britannica.com/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q084",
+   "order": 84,
+   "subject": "international_affairs",
+   "topic": "international_affairs.history",
+   "stem": "‘ব্যাবিলনের ঝুলন্ত উদ্যান’ কোন দেশে অবস্থিত?",
+   "options": [
+    "ইরান",
+    "ইরাক",
+    "মিশর",
+    "সিরিয়া"
+   ],
+   "answer": 1,
+   "explanation": "ব্যাবিলনের ঝুলন্ত উদ্যান প্রাচীন বিশ্বের সপ্তাশ্চর্যের একটি। ব্যাবিলন বর্তমান ইরাকে অবস্থিত।",
+   "related": [
+    "প্রাচীন ব্যাবিলন ইউফ্রেটিস নদীর তীরে।",
+    "ব্যাবিলন নগরী মেসোপটেমিয়ায় ছিল।"
+   ],
+   "sources": [
+    {
+     "title": "Encyclopaedia Britannica",
+     "url": "https://www.britannica.com/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q085",
+   "order": 85,
+   "subject": "international_affairs",
+   "topic": "international_affairs.history",
+   "stem": "ইতিহাস বিখ্যাত ট্রয় নগরী কোথায়?",
+   "options": [
+    "ইতালী",
+    "স্পেন",
+    "তুরস্ক",
+    "গ্রিস"
+   ],
+   "answer": 2,
+   "explanation": "ট্রয় নগরী বর্তমান তুরস্কের পশ্চিম উপকূলে। হোমারের মহাকাব্য ইলিয়াডে ট্রয় যুদ্ধের কাহিনি আছে।",
+   "related": [
+    "ট্রয় যুদ্ধের কাহিনি হোমারের ইলিয়াডে।",
+    "ট্রয়ের কাঠের ঘোড়ার কাহিনি বিখ্যাত।"
+   ],
+   "sources": [
+    {
+     "title": "Encyclopaedia Britannica",
+     "url": "https://www.britannica.com/"
+    }
+   ],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q086",
+   "order": 86,
+   "subject": "science",
+   "topic": "science.earth_space",
+   "stem": "নবায়নযোগ্য শক্তি উৎসের একটি উদাহরণ হলো-",
+   "options": [
+    "পারমাণবিক জ্বালানি",
+    "পীট কয়লা",
+    "ফুয়েল সেল",
+    "সূর্য"
+   ],
+   "answer": 3,
+   "explanation": "সূর্যের আলো ফুরিয়ে যায় না, তাই এটি নবায়নযোগ্য শক্তি। পারমাণবিক জ্বালানি, পিট কয়লা ও ফুয়েল সেল-এর উৎস সীমিত বা ব্যবহারে ফুরায়।",
+   "related": [
+    "সৌরশক্তি, বায়ুশক্তি, জলবিদ্যুৎ নবায়নযোগ্য।",
+    "কয়লা ও পেট্রোলিয়াম অনবায়নযোগ্য।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q087",
+   "order": 87,
+   "subject": "science",
+   "topic": "science.physics",
+   "stem": "প্রেসার কুকারে রান্না তাড়াতাড়ি হয় কারণ-",
+   "options": [
+    "রান্নার জন্য তাপ নয় চাপও কাজে লাগে",
+    "বদ্ধ পাত্রে তাপ সংরক্ষিত হয়",
+    "উচ্চচাপে তরলের স্ফুটনাংক বৃদ্ধি পায়",
+    "সঞ্চিত বাষ্পের তাপ রান্নায় সহায়ক"
+   ],
+   "answer": 2,
+   "explanation": "প্রেসার কুকারে চাপ বেশি হওয়ায় পানির স্ফুটনাংক ১০০° সেলসিয়াসের ওপরে ওঠে। উচ্চ তাপমাত্রায় রান্না দ্রুত হয়।",
+   "related": [
+    "চাপ বাড়লে স্ফুটনাংক বাড়ে।",
+    "পাহাড়ে চাপ কম বলে পানি কম তাপে ফোটে।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q088",
+   "order": 88,
+   "subject": "science",
+   "topic": "science.physics",
+   "stem": "যে তিনটি মুখ্য বর্ণের সমন্বয়ে অন্যান্য বর্ণ সৃষ্টি করা যায় সেগুলো হলো-",
+   "options": [
+    "লাল, হলুদ, নীল",
+    "লাল, কমলা, বেগুনী",
+    "হলুদ, সবুজ, নীল",
+    "লাল, নীল, সবুজ"
+   ],
+   "answer": 3,
+   "explanation": "আলোর তিন মৌলিক বর্ণ লাল, সবুজ ও নীল; এ তিনটির মিশ্রণে সাদাসহ অন্য বর্ণ তৈরি হয়। রঙের (পিগমেন্টের) ক্ষেত্রে মৌলিক বর্ণ লাল, হলুদ ও নীল।",
+   "related": [
+    "আলোর মৌলিক বর্ণ: লাল, সবুজ, নীল।",
+    "রঙের মৌলিক বর্ণ: লাল, হলুদ, নীল।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q089",
+   "order": 89,
+   "subject": "geography",
+   "topic": "geography.physical",
+   "stem": "ভৌগোলিকভাবে গুরুত্বপূর্ণ যে কাল্পনিক রেখাটি বাংলাদেশের উপর দিয়ে গিয়েছে তা হলো-",
+   "options": [
+    "মূল মধ্যরেখা",
+    "কর্কটক্রান্তি রেখা",
+    "মকরক্রান্তি রেখা",
+    "আন্তর্জাতিক তারিখ রেখা"
+   ],
+   "answer": 1,
+   "explanation": "কর্কটক্রান্তি রেখা (২৩.৫° উত্তর) বাংলাদেশের মধ্য দিয়ে গেছে। এটি দেশের ওপর দিয়ে যাওয়া একমাত্র গুরুত্বপূর্ণ কাল্পনিক রেখা।",
+   "related": [
+    "কর্কটক্রান্তি রেখা ২৩.৫° উত্তর অক্ষাংশ।",
+    "মকরক্রান্তি দক্ষিণ গোলার্ধে।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q090",
+   "order": 90,
+   "subject": "science",
+   "topic": "science.biology",
+   "stem": "মাছ অক্সিজেন নেয়-",
+   "options": [
+    "মাঝে মাঝে পানির উপর নাক তুলে",
+    "পানিতে অক্সিজেন ও হাইড্রোজেন বিশ্লিষ্ট করে",
+    "পটকার মধ্যে জমানো বাতাস হতে",
+    "পানির মধ্যে দ্রবীভূত বাতাস হতে"
+   ],
+   "answer": 3,
+   "explanation": "মাছ পানিতে দ্রবীভূত অক্সিজেন ফুলকার মাধ্যমে গ্রহণ করে। পটকা উচ্চতা নিয়ন্ত্রণে সাহায্য করে।",
+   "related": [
+    "মাছের শ্বাসযন্ত্র ফুলকা।",
+    "পটকা (বায়ুথলি) মাছকে ভাসতে সাহায্য করে।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q091",
+   "order": 91,
+   "subject": "science",
+   "topic": "science.health",
+   "stem": "কচুশাক বিশেষভাবে মূল্যবান যে উপাদানের জন্য তা হলো-",
+   "options": [
+    "ভিটামিন ‘এ’",
+    "ভিটামিন ‘সি’",
+    "লৌহ",
+    "ক্যালসিয়াম"
+   ],
+   "answer": 3,
+   "explanation": "প্রকাশিত উত্তর ক্যালসিয়াম। কচুশাকে ক্যালসিয়াম, লৌহ ও ভিটামিন এ তিনটিই আছে, তাই কোনো একটিকে একক উত্তর ধরা নিয়ে মতভেদ আছে।",
+   "related": [
+    "কচুশাক খনিজ ও ভিটামিনের ভালো উৎস।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "disputed",
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q092",
+   "order": 92,
+   "subject": "science",
+   "topic": "science.physics",
+   "stem": "সাধারণ ড্রাইসেলে ইলেকট্রোড হিসেবে থাকে-",
+   "options": [
+    "তামার দন্ড ও দস্তার দন্ড",
+    "তামার পাত ও দস্তার পাত",
+    "কার্বন দন্ড ও দস্তার কৌটা",
+    "তামার দন্ড ও দস্তার কৌটা"
+   ],
+   "answer": 2,
+   "explanation": "সাধারণ শুকনো কোষে ধনাত্মক ইলেকট্রোড কার্বন দণ্ড এবং ঋণাত্মক ইলেকট্রোড দস্তার কৌটা।",
+   "related": [
+    "ড্রাইসেলে ম্যাঙ্গানিজ ডাই-অক্সাইড ও অ্যামোনিয়াম ক্লোরাইড থাকে।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q093",
+   "order": 93,
+   "subject": "science",
+   "topic": "science.physics",
+   "stem": "দূরের বিদ্যুৎ উৎপাদন কেন্দ্র হতে বিদ্যুৎ নিয়ে আসতে হলে হাইভোল্টেজ ব্যবহার করার কারণ-",
+   "options": [
+    "এতে বিদ্যুতের অপচয় কম হয়",
+    "এতে কমে গিয়েও প্রয়োজনীয় ভোল্টেজ বজায় থাকে",
+    "অধিক বিদ্যুৎ প্রবাহ পাওয়া যায়",
+    "প্রয়োজনমতো ভোল্টেজ কমিয়ে ব্যবহার করা যায়"
+   ],
+   "answer": 0,
+   "explanation": "ট্রান্সমিশনে উচ্চ ভোল্টেজে প্রবাহ কম থাকে, তাই তারে তাপ-অপচয় (I²R) কমে। এই জন্য দূরে বিদ্যুৎ পাঠাতে উচ্চ ভোল্টেজ ব্যবহার করা হয়।",
+   "related": [
+    "ট্রান্সফরমার ভোল্টেজ বাড়ায় বা কমায়।",
+    "তাপ-ক্ষয় = I²R।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q094",
+   "order": 94,
+   "subject": "science",
+   "topic": "science.chemistry",
+   "stem": "সংকর ধাতু পিতলের উপাদান হলো-",
+   "options": [
+    "তামা ও টিন",
+    "তামা ও দস্তা",
+    "তামা ও নিকেল",
+    "তামা ও সীসা"
+   ],
+   "answer": 1,
+   "explanation": "পিতল তামা ও দস্তার (জিংক) সংকর। ব্রোঞ্জ তামা ও টিনের সংকর।",
+   "related": [
+    "ব্রোঞ্জ: তামা ও টিন।",
+    "সংকর ধাতু দুই বা বেশি ধাতুর মিশ্রণ।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q095",
+   "order": 95,
+   "subject": "science",
+   "topic": "science.biology",
+   "stem": "আমাদের দেহকোষ রক্ত হতে গ্রহণ করে-",
+   "options": [
+    "অক্সিজেন ও গ্লুকোজ",
+    "অক্সিজেন ও রক্তের আমিষ",
+    "ইউরিয়া ও গ্লুকোজ",
+    "এমাইনো এসিড ও কার্বন ডাইঅক্সাইড"
+   ],
+   "answer": 0,
+   "explanation": "রক্ত দেহকোষে অক্সিজেন ও গ্লুকোজ পৌঁছে দেয়, এগুলো কোষীয় শ্বসনে শক্তি তৈরি করে। ইউরিয়া ও কার্বন ডাই-অক্সাইড রক্তে ফিরে যায়।",
+   "related": [
+    "কোষীয় শ্বসনে গ্লুকোজ ও অক্সিজেন লাগে।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q096",
+   "order": 96,
+   "subject": "science",
+   "topic": "science.physics",
+   "stem": "পৃথিবীর ঘৃর্ণনের ফলে আমরা ছিটকিয়ে পড়ি না-",
+   "options": [
+    "মহাকর্ষ বলের জন্য",
+    "মাধ্যাকর্ষণ বলের জন্য",
+    "আমরা স্থির থাকার জন্য",
+    "পৃথিবীর সঙ্গে আমাদের আবর্তনের জন্য"
+   ],
+   "answer": 1,
+   "explanation": "পৃথিবীর অভিকর্ষ (মাধ্যাকর্ষণ) বল সব বস্তুকে পৃথিবীর কেন্দ্রের দিকে টেনে রাখে, তাই ঘূর্ণনে আমরা ছিটকে পড়ি না।",
+   "related": [
+    "অভিকর্ষ বল বস্তুর ওজন তৈরি করে।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q097",
+   "order": 97,
+   "subject": "science",
+   "topic": "science.earth_space",
+   "stem": "নিচের কোনটি জীবাশ্ম জ্বালানি নয়-",
+   "options": [
+    "পেট্রোলিয়াম",
+    "কয়লা",
+    "প্রাকৃতিক গ্যাস",
+    "বায়োগ্যাস"
+   ],
+   "answer": 3,
+   "explanation": "বায়োগ্যাস জৈব পদার্থ পচিয়ে তৈরি হয়, এটি জীবাশ্ম জ্বালানি নয়। কয়লা, পেট্রোলিয়াম ও প্রাকৃতিক গ্যাস জীবাশ্ম জ্বালানি।",
+   "related": [
+    "জীবাশ্ম জ্বালানি লক্ষ কোটি বছরে তৈরি।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q098",
+   "order": 98,
+   "subject": "science",
+   "topic": "science.physics",
+   "stem": "বৈদ্যুতিক মটর এমন একটি যন্ত্রকৌশল, যা-",
+   "options": [
+    "তাপ শক্তিকে যান্ত্রিক শক্তিকে রূপান্তরিত করে",
+    "তাপ শক্তিকে তড়িৎ শক্তিকে রূপান্তরিত করে",
+    "যান্ত্রিক শক্তিকে তড়িৎ শক্তিকে রূপান্তরিত করে",
+    "তড়িৎ শক্তিকে যান্ত্রিক শক্তিকে রূপান্তরিত করে"
+   ],
+   "answer": 3,
+   "explanation": "বৈদ্যুতিক মোটর তড়িৎ শক্তিকে যান্ত্রিক শক্তিতে রূপান্তর করে। জেনারেটর উল্টোটা করে।",
+   "related": [
+    "জেনারেটর যান্ত্রিক শক্তিকে তড়িৎ শক্তিতে বদলায়।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q099",
+   "order": 99,
+   "subject": "geography",
+   "topic": "geography.climate",
+   "stem": "যে বায়ু সর্বদাই উচ্চচাপ অঞ্চল হতে নিম্নচাপ অঞ্চলের দিকে প্রবাহিত হয়, তাকে বলা হয়-",
+   "options": [
+    "অয়ন বায়ু",
+    "প্রত্যয়ন বায়ু",
+    "মৌসুমী বায়ু",
+    "নিয়ত বায়ু"
+   ],
+   "answer": 3,
+   "explanation": "নিয়ত বায়ু সারা বছর স্থির দিকে বয়, উচ্চচাপ থেকে নিম্নচাপ অঞ্চলে। অয়ন বায়ু (বাণিজ্য বায়ু) এই শ্রেণিতে পড়ে, তবে প্রকাশিত উত্তর নিয়ত বায়ু।",
+   "related": [
+    "নিয়ত বায়ুর মধ্যে অয়ন, পশ্চিমা ও মেরু বায়ু আছে।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  },
+  {
+   "id": "bcs-10-pre-q100",
+   "order": 100,
+   "subject": "science",
+   "topic": "science.biology",
+   "stem": "জলজ উদ্ভিদ সহজে ভাসতে পারে, কারণ-",
+   "options": [
+    "এরা অনেক ছোট হয়",
+    "এদের কান্ডে অনেক বায়ু কুঠুরী থাকে",
+    "এরা পানিতে জন্মে",
+    "এদের পাতা অনেক কম থাকে"
+   ],
+   "answer": 1,
+   "explanation": "জলজ উদ্ভিদের কাণ্ডে অনেক বায়ুকুঠুরি থাকে; এতে বায়ু আটকে থাকায় উদ্ভিদ হালকা হয়ে ভাসে।",
+   "related": [
+    "বায়ুকুঠুরি যুক্ত কলকে অ্যারেনকাইমা বলে।"
+   ],
+   "sources": [],
+   "answer_sources": [
+    {
+     "title": "Live MCQ: ১০ম বিসিএস প্রশ্ন সমাধান",
+     "url": "https://web.livemcq.com/blog/10th-bcs-question-solution-pdf"
+    }
+   ],
+   "tags": [
+    "single_source"
+   ],
+   "status": "published",
+   "rev": 1
+  }
+ ]
+}
