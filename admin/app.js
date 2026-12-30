@@ -5,7 +5,7 @@ const SETS = {gov: 'সরকারি', private: 'বেসরকারি', su
 const LETTERS = ['ক', 'খ', 'গ', 'ঘ', 'ঙ'];
 const PER = 50;
 const S = {token: '', papers: [], rows: [], pending: {edits: {}, papers: {}}, history: [], tax: null,
-  cache: {}, filter: {}, page: 0, sel: new Set(), picking: false, more: false, exam: 'bcs', paper: '', skipped: new Set()};
+  cache: {}, filter: {}, page: 0, sel: new Set(), picking: false, more: false, sub: false, exam: 'bcs', paper: '', skipped: new Set()};
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -175,16 +175,18 @@ const go = (h) => { if (location.hash === '#' + h) render(); else location.hash 
 function drawNav() {
   const nav = $('nav'); if (!nav) return;
   const at = route()[0] || 'list', n = Object.keys(S.pending.edits).length;
-  const tab = at === 'edit' || at === 'pick' ? 'list' : at === 'history' ? 'publish' : at;
+  const tab = at === 'verify' ? 'verify' : at === 'publish' || at === 'history' ? 'publish' : 'list';
   const item = (act, v, t) => `<a data-act="${act}" data-v="${v}">${t}</a>`;
+  /* The question pages: a submenu under "প্রশ্ন" on a computer, part of the ⋯ menu on a phone. */
+  const sub = `${item('page', 'dash', 'সারাংশ')}${item('page', 'papers', 'সব প্রশ্নপত্র')}${item('page', 'newpaper', 'নতুন প্রশ্নপত্র')}${item('page', 'history', 'ইতিহাস')}<hr>
+    ${item('quick', 'nosource', 'সূত্র নেই এমন প্রশ্ন')}${item('quick', 'cancelled', 'বাতিল প্রশ্ন')}${item('quick', 'changed', 'বদলানো প্রশ্ন')}${item('quick', 'dup', 'একই প্রশ্ন একাধিকবার')}
+    ${item('morefilters', '', 'বছর ও বিষয় দিয়ে বাছাই')}${item('picking', '', 'একসাথে অনেক বাছাই')}<hr>${item('excel', '', 'এক্সেল আপলোড')}`;
+  const link = ([k, t]) => `<a href="#${k}" ${k === 'list' ? `data-act="sub" aria-expanded="${S.sub}"` : ''} class="${tab === k ? 'on' : ''}">${ICONS[k]}<span>${t}</span>${k === 'publish' && n ? `<b class="badge">${bn(n)}</b>` : ''}${k === 'list' ? `<i class="chev">${S.sub ? '▴' : '▾'}</i>` : ''}</a>`;
   nav.innerHTML = `<div class="brand"><img src="logo.png" alt="">ExamKosh</div>
     <button class="fab" data-act="new">${ICONS.plus}নতুন প্রশ্ন</button>
-    <div class="tabs">${TABS.map(([k, t]) => `<a href="#${k}" class="${tab === k ? 'on' : ''}">${ICONS[k]}<span>${t}</span>${k === 'publish' && n ? `<b class="badge">${bn(n)}</b>` : ''}</a>`).join('')}</div>
+    <div class="tabs">${link(TABS[0])}${S.sub ? `<div class="sub">${sub}</div>` : ''}${link(TABS[1])}${link(TABS[2])}</div>
     <div class="more"><button class="dots" data-act="menu" aria-label="আরও অপশন">⋯</button><div id="menu">
-      ${item('page', 'dash', 'সারাংশ')}${item('page', 'papers', 'সব প্রশ্নপত্র')}${item('page', 'newpaper', 'নতুন প্রশ্নপত্র')}${item('page', 'history', 'ইতিহাস')}<hr>
-      ${item('quick', 'nosource', 'সূত্র নেই এমন প্রশ্ন')}${item('quick', 'cancelled', 'বাতিল প্রশ্ন')}${item('quick', 'changed', 'বদলানো প্রশ্ন')}${item('quick', 'dup', 'একই প্রশ্ন একাধিকবার')}
-      ${item('morefilters', '', 'বছর ও বিষয় দিয়ে বাছাই')}${item('picking', '', 'একসাথে অনেক বাছাই')}<hr>
-      ${item('excel', '', 'এক্সেল আপলোড')}${item('rebuild', '', 'প্যাক আবার বানান')}${item('logout', '', 'বের হন')}</div></div>`;
+      <div class="phone">${sub}<hr></div>${item('rebuild', '', 'প্যাক আবার বানান')}${item('logout', '', 'বের হন')}</div></div>`;
 }
 const head = (title, extra = '') => `<header><h1>${title}</h1>${extra}</header>`;
 function pills(r) {
@@ -533,6 +535,7 @@ const ACT = {
   tag(v) { S.filter.tag = v; S.page = 0; S.sel.clear(); render(); },
   page(v) { closeMenu(); go(v); },
   showmore() { S.page++; $('#results').innerHTML = listBody(); },
+  sub() { S.sub = (route()[0] || 'list') === 'list' ? !S.sub : true; drawNav(); },
   menu() { $('#menu').classList.toggle('open'); },
   morefilters() { closeMenu(); S.more = !S.more; if (!S.more) { delete S.filter.year; delete S.filter.subject; delete S.filter.topic; } go('list'); },
   picking() { closeMenu(); S.picking = !S.picking; S.sel.clear(); go('list'); },
