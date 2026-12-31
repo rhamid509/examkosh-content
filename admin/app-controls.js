@@ -61,7 +61,7 @@ function appScreen(part, arg) {
   if (part === 'notes') return arg ? noteScreen(arg) : notesList();
   if (part === 'reports') return reportsScreen();
   const c = conf(), ads = c.ads || {enabled: true, setsBetween: 2, minGapSeconds: 90};
-  const row = (to, title, sub) => `<a class="line" data-act="page" data-v="app/${to}"><div class="grow"><b>${title}</b><div class="mut">${sub}</div></div><span class="arrow">›</span></a>`;
+  const row = (to, title, sub) => `<a class="line" data-act="page" data-v="${to.startsWith('../') ? to.slice(3) : 'app/' + to}"><div class="grow"><b>${title}</b><div class="mut">${sub}</div></div><span class="arrow">›</span></a>`;
   const n = c.notice && (!c.notice.until || c.notice.until >= today()) ? c.notice.text : 'কোনো নোটিশ নেই';
   return head('অ্যাপ নিয়ন্ত্রণ') + `<div class="narrow"><div class="card">
     ${row('notice', 'হোমের নোটিশ', esc(n))}
@@ -69,7 +69,7 @@ function appScreen(part, arg) {
     ${row('syllabus', 'সিলেবাস ও নম্বর', c.syllabus ? `${bn(c.syllabus.length)}টি পরীক্ষার বণ্টন বদলানো` : 'অ্যাপের ভেতরের বণ্টন')}
     ${row('notes', 'অধ্যায়ের নোট', `${bn(Object.keys(notes()).length)}টি অধ্যায়ে নোট আছে`)}
     ${row('reports', 'ব্যবহারকারীর রিপোর্ট', c.reportUrl ? 'Google Sheet-এ আসছে' : 'এখনো চালু করা হয়নি')}
-    <a class="line" data-act="page" data-v="papers"><div class="grow"><b>ফোন থেকে প্রশ্নপত্র সরানো</b><div class="mut">${c.removedPapers.length ? `${bn(c.removedPapers.length)}টি সরানো আছে` : 'প্রশ্নপত্রের পাতায় "ফোন থেকে সরান"'}</div></div><span class="arrow">›</span></a>
+    ${row('../trash', 'সরানো ও মোছা', `${bn(c.removedPapers.length)}টি প্রশ্নপত্র, ${bn(deletedQuestions().length)}টি প্রশ্ন · এখান থেকে ফেরানো যায়`)}
     </div><div class="mut">এখানকার যেকোনো বদল "প্রকাশ" করলে তবেই ফোনে যায়। ফোন সাধারণত এক দিনের মধ্যে পেয়ে যায়।</div></div>`;
 }
 
@@ -181,6 +181,36 @@ function reportsScreen() {
     ${S.reports ? `<div class="card">${list || '<div class="pad mut">নতুন কোনো রিপোর্ট নেই</div>'}</div>` : ''}</div>`;
 }
 
+/* ---------- removed papers and deleted questions ---------- */
+/* Published deletions, newest first; a question that was put back leaves the list. */
+function nextTrash(old, log) {
+  const out = new Map(old.map((t) => [t.id, t]));
+  for (const c of [...log].reverse()) {
+    out.delete(c.id);
+    if (!c.after && c.before) out.set(c.id, {id: c.id, paper: c.paper, before: c.before, at: c.at});
+  }
+  return [...out.values()].sort((a, b) => b.at.localeCompare(a.at));
+}
+/* Everything deleted and not back: waiting to be published, then the published ones. */
+function deletedQuestions() {
+  const alive = new Set(allRows().map((r) => r[R.id]));
+  const waiting = Object.entries(S.pending.edits).filter(([, e]) => !e.after && e.before).map(([id, e]) => ({id, paper: e.paper, before: e.before, at: e.at, waiting: true}));
+  /* history.json covers deletions published before trash.json existed. */
+  const published = nextTrash(S.trash, S.history.filter((c) => !S.trash.some((t) => t.id === c.id)));
+  return [...waiting, ...published.filter((t) => !alive.has(t.id) && !S.pending.edits[t.id])];
+}
+function trashScreen() {
+  const papers = conf().removedPapers, questions = deletedQuestions();
+  const note = (id) => (id in (S.pending.remove || {}) ? ' · প্রকাশের অপেক্ষায়' : '');
+  return head('সরানো ও মোছা') + `<div class="narrow">
+    <div class="lb">সরানো প্রশ্নপত্র ${bn(papers.length)}টি</div><div class="card">${papers.map((id) => `<div class="line"><div class="grow"><b>${esc(paperMeta(id)?.title || id)}</b>
+      <div class="mut">ফোন থেকে সরানো${note(id)}</div></div><button class="o" data-act="restorepaper" data-v="${esc(id)}">ফিরিয়ে আনুন</button></div>`).join('') || '<div class="pad mut">কোনো প্রশ্নপত্র সরানো নেই</div>'}</div>
+    <div class="lb">মোছা প্রশ্ন ${bn(questions.length)}টি</div><div class="card">${questions.map((t) => `<div class="line"><div class="grow"><div class="q">${esc(t.before.stem)}</div>
+      <div class="ok">✓ ${esc(answerText(t.before))}</div><div class="mut">${esc(paperMeta(t.paper)?.title || t.paper)} · ${when(t.at)}${t.waiting ? ' · প্রকাশের অপেক্ষায়' : ''}</div></div>
+      <button class="o" data-act="restorequestion" data-v="${esc(t.id)}">ফিরিয়ে আনুন</button></div>`).join('') || '<div class="pad mut">কোনো প্রশ্ন মোছা নেই</div>'}</div>
+    <div class="mut">ফিরিয়ে আনার পর "প্রকাশ" করলে ব্যবহারকারীর অ্যাপে ফিরবে।</div></div>`;
+}
+
 /* The unpublished app changes, for the publish page. */
 function appChanges() {
   const line = (text, act, v) => `<div class="line"><div class="grow">${text}</div><button class="o" data-act="${act}" data-v="${esc(v)}">ফেরত নিন</button></div>`;
@@ -242,6 +272,13 @@ const APP_ACT = {
     await setRemoved(id, true); render();
   },
   async restorepaper(id) { await setRemoved(id, false); render(); },
+  async restorequestion(id) {
+    const t = deletedQuestions().find((x) => x.id === id);
+    if (!t) return;
+    if (t.waiting) { await changePending((p) => { delete p.edits[id]; }, 'অ্যাডমিন: মোছা প্রশ্ন ফেরানো'); toast('প্রশ্নটি ফিরে এসেছে।'); }
+    else { await saveEdits([{pid: t.paper, id, after: {...t.before, rev: (t.before.rev || 1) + 1}}]); toast('ফিরে এসেছে। অ্যাপে পাঠাতে "প্রকাশ" করুন।'); }
+    render();
+  },
   async dropconf(k) { await changePending((p) => { delete (p.config || {})[k]; }, 'অ্যাডমিন: বদল ফেলে দেওয়া'); render(); },
   async dropremove(id) { await changePending((p) => { delete (p.remove || {})[id]; }, 'অ্যাডমিন: বদল ফেলে দেওয়া'); render(); },
   async dropnote(id) { await changePending((p) => { delete (p.notes || {})[id]; }, 'অ্যাডমিন: বদল ফেলে দেওয়া'); render(); },

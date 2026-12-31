@@ -47,11 +47,13 @@ def main(version, key):
                 "id": tid, "subjectId": s["id"], "title": title, "sortOrder": i, "theme": note.get("theme", "").strip(),
                 "examTrend": note.get("examTrend", "").strip(), "keyFacts": "\n".join(f"{k}\t{v}" for k, v in facts if k and v), "rev": 1,
             })
-    papers, questions = [], []
+    papers, questions, emptied = [], [], set()
     for f in sorted((ROOT / "papers").rglob("*.json")):
         data = json.loads(f.read_text(encoding="utf-8"))
         p = data["paper"]
         rows = [q for q in data["questions"] if q.get("status") == "published"]
+        if not rows:
+            emptied.add(p["id"])
         if not rows or p["id"] in removed:
             continue
         papers.append({
@@ -69,8 +71,8 @@ def main(version, key):
                 "sources": "\n".join(s["title"] for s in q.get("sources", [])), "tags": ",".join(q.get("tags", [])), "rev": q.get("rev", 1),
             })
     content = {"version": version, "topics": topics, "papers": papers, "questions": questions}
-    if config is not None or (ROOT / "notes.json").exists():
-        content["config"] = config or {}
+    if config is not None or emptied or (ROOT / "notes.json").exists():
+        content["config"] = {**(config or {}), "removedPapers": sorted(removed | emptied)}
     body = json.dumps(content, ensure_ascii=False)
     DIST.mkdir(exist_ok=True)
     pack = DIST / f"pack-{version}.json.gz"

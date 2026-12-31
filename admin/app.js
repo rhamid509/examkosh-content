@@ -5,7 +5,7 @@ const SETS = {gov: 'সরকারি', private: 'বেসরকারি', su
 const LETTERS = ['ক', 'খ', 'গ', 'ঘ', 'ঙ'];
 const PER = 50;
 const S = {token: '', papers: [], rows: [], pending: {edits: {}, papers: {}}, history: [], tax: null,
-  conf: {}, notes: {}, reports: null, cache: {}, filter: {}, page: 0, sel: new Set(), picking: false, more: false, sub: false, exam: 'bcs', paper: '', skipped: new Set()};
+  conf: {}, notes: {}, trash: [], reports: null, cache: {}, filter: {}, page: 0, sel: new Set(), picking: false, more: false, sub: false, exam: 'bcs', paper: '', skipped: new Set()};
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -164,10 +164,11 @@ async function publish() {
   }
   const history = [...log, ...await readJson(CFG.data, 'history.json', [])].slice(0, 2000);
   const index = {papers: [...papers.values()], rows: [...rows.values()]};
+  const trash = nextTrash(await readJson(CFG.data, 'trash.json', []), log);
   /* Public repo first: if it fails, the changes are still waiting in the panel. */
   await commit(CFG.pub, {...files, ...appFiles}, `অ্যাডমিন প্যানেল থেকে ${log.length}টি বদল`);
-  await commit(CFG.data, {...files, ...appFiles, 'index.json': JSON.stringify(index), 'history.json': JSON.stringify(history)}, `প্রকাশ: ${log.length}টি বদল`);
-  S.papers = index.papers; S.rows = index.rows; S.history = history;
+  await commit(CFG.data, {...files, ...appFiles, 'index.json': JSON.stringify(index), 'history.json': JSON.stringify(history), 'trash.json': JSON.stringify(trash)}, `প্রকাশ: ${log.length}টি বদল`);
+  S.papers = index.papers; S.rows = index.rows; S.history = history; S.trash = trash;
   if (settings) { S.conf = settings.conf; S.notes = settings.notes; }
   /* Only what was published leaves the waiting list; anything saved meanwhile stays. */
   await changePending((p) => {
@@ -182,7 +183,7 @@ async function publish() {
 const buildPack = () => gh(CFG.pub, '/actions/workflows/publish.yml/dispatches', {method: 'POST', body: {ref: CFG.branch}});
 
 /* ---------- screens ---------- */
-const TABS = [['dash', 'সারাংশ'], ['list', 'প্রশ্ন'], ['verify', 'যাচাই'], ['app', 'অ্যাপ'], ['publish', 'প্রকাশ'], ['history', 'ইতিহাস']];
+const TABS = [['dash', 'সারাংশ'], ['list', 'প্রশ্ন'], ['verify', 'যাচাই'], ['app', 'অ্যাপ'], ['publish', 'প্রকাশ'], ['history', 'ইতিহাস'], ['trash', 'সরানো ও মোছা']];
 const icon = (d) => `<svg viewBox="0 0 24 24">${d}</svg>`;
 const ICONS = {
   list: icon('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'),
@@ -191,6 +192,7 @@ const ICONS = {
   dash: icon('<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>'),
   history: icon('<path d="M3 12a9 9 0 1 0 3-6.700L3 8M3 3v5h5M12 7v5l3 2"/>'),
   plus: icon('<path d="M12 5v14M5 12h14"/>'),
+  trash: icon('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'),
   app: icon('<path d="M7 3h10v18H7zM11 18h2"/>'),
 };
 const route = () =>
@@ -209,7 +211,7 @@ function drawNav() {
   nav.innerHTML = `<div class="brand"><img src="logo.png" alt="">ExamKosh</div>
     <div class="tabs">${link(TABS[0])}<button class="fab" data-act="new">${ICONS.plus}নতুন প্রশ্ন</button>${link(TABS[1])}${S.sub ? `<div class="sub">${sub}</div>` : ''}${TABS.slice(2).map(link).join('')}</div>
     <div class="more"><button class="dots" data-act="menu" aria-label="আরও অপশন">⋯</button><div id="menu">
-      <div class="phone">${sub}<hr></div>${item('rebuild', '', 'প্যাক আবার বানান')}${item('logout', '', 'বের হন')}</div></div>`;
+      <div class="phone">${item('page', 'trash', 'সরানো ও মোছা')}<hr>${sub}<hr></div>${item('rebuild', '', 'প্যাক আবার বানান')}${item('logout', '', 'বের হন')}</div></div>`;
 }
 const head = (title, extra = '') => `<header><h1>${title}</h1>${extra}</header>`;
 function pills(r) {
@@ -525,6 +527,7 @@ async function start() {
     S.history = await readJson(CFG.data, 'history.json', []);
     S.conf = await readJson(CFG.data, 'config.json', {});
     S.notes = await readJson(CFG.data, 'notes.json', {});
+    S.trash = await readJson(CFG.data, 'trash.json', []);
     await syncExcel();
     $('#app').innerHTML = '<nav></nav><main></main>';
     await render();
@@ -537,6 +540,8 @@ let drawing = 0;
 async function render() {
   const main = $('main'); if (!main) return;
   const [at = 'list', a, b] = route(), ticket = ++drawing;
+  /* A syllabus draft lives only while its page is open: left behind, it would hide later changes. */
+  if (!(at === 'app' && a === 'syllabus' && b)) D = null;
   drawNav();
   let html;
   if (!S.papers.length) html = setupScreen();
@@ -547,6 +552,7 @@ async function render() {
   else if (at === 'publish') html = publishScreen();
   else if (at === 'history') html = historyScreen();
   else if (at === 'app') html = appScreen(a, b);
+  else if (at === 'trash') html = trashScreen();
   else if (at === 'newpaper') html = newPaperForm(a && paperMeta(a));
   else if (at === 'pick') html = pickPaper();
   else html = list();
