@@ -2,6 +2,9 @@
 
     python tools/make_pack.py <version> <key.pem>
 
+config.json (notice, ads, syllabus, report address, papers taken down) and notes.json (chapter notes) come from the
+admin panel. Either one present puts a "config" block into the pack; the chapter notes then are exactly what notes.json says.
+
 The app downloads only the latest pack, so each pack carries every added paper: a phone that missed an earlier pack still
 gets everything. Rows replace rows with the same id on the phone; the app's own bank stays as it is.
 Writes dist/pack-<version>.json.gz and dist/manifest.json, the same format as the app's tools/build_pack.py.
@@ -21,18 +24,35 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "rhamid509/examkosh-content")  # set 
 MIN_APP_VERSION = 2  # the Play release that first reads bank papers and the fifth option is versionCode 2
 
 
+def read_json(name):
+    f = ROOT / name
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+
+
+def one_line(text):
+    return " ".join(str(text).split())
+
+
 def main(version, key):
+    config, notes = read_json("config.json"), read_json("notes.json")
+    removed = set((config or {}).get("removedPapers", []))
+    notes = notes or {}
     taxonomy = json.loads((ROOT / "taxonomy.json").read_text(encoding="utf-8"))
-    topics = [
-        {"id": tid, "subjectId": s["id"], "title": title, "sortOrder": i, "theme": "", "examTrend": "", "keyFacts": "", "rev": 1}
-        for s in taxonomy["subjects"] for i, (tid, title) in enumerate(s["topics"])
-    ]
+    topics = []
+    for s in taxonomy["subjects"]:
+        for i, (tid, title) in enumerate(s["topics"]):
+            note = notes.get(tid, {})
+            facts = [(one_line(f.get("label", "")), one_line(f.get("value", ""))) for f in note.get("keyFacts", [])]
+            topics.append({
+                "id": tid, "subjectId": s["id"], "title": title, "sortOrder": i, "theme": note.get("theme", "").strip(),
+                "examTrend": note.get("examTrend", "").strip(), "keyFacts": "\n".join(f"{k}\t{v}" for k, v in facts if k and v), "rev": 1,
+            })
     papers, questions = [], []
     for f in sorted((ROOT / "papers").rglob("*.json")):
         data = json.loads(f.read_text(encoding="utf-8"))
         p = data["paper"]
         rows = [q for q in data["questions"] if q.get("status") == "published"]
-        if not rows:
+        if not rows or p["id"] in removed:
             continue
         papers.append({
             "id": p["id"], "exam": p["exam"], "title": p["title"], "year": p["year"], "date": p.get("date"),
@@ -48,7 +68,10 @@ def main(version, key):
                 "answer": q["answer"], "explanation": q.get("explanation", ""), "related": "\n".join(q.get("related", [])),
                 "sources": "\n".join(s["title"] for s in q.get("sources", [])), "tags": ",".join(q.get("tags", [])), "rev": q.get("rev", 1),
             })
-    body = json.dumps({"version": version, "topics": topics, "papers": papers, "questions": questions}, ensure_ascii=False)
+    content = {"version": version, "topics": topics, "papers": papers, "questions": questions}
+    if config is not None or (ROOT / "notes.json").exists():
+        content["config"] = config or {}
+    body = json.dumps(content, ensure_ascii=False)
     DIST.mkdir(exist_ok=True)
     pack = DIST / f"pack-{version}.json.gz"
     pack.write_bytes(gzip.compress(body.encode("utf-8"), mtime=0))

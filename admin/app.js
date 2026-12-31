@@ -5,7 +5,7 @@ const SETS = {gov: 'সরকারি', private: 'বেসরকারি', su
 const LETTERS = ['ক', 'খ', 'গ', 'ঘ', 'ঙ'];
 const PER = 50;
 const S = {token: '', papers: [], rows: [], pending: {edits: {}, papers: {}}, history: [], tax: null,
-  cache: {}, filter: {}, page: 0, sel: new Set(), picking: false, more: false, sub: false, exam: 'bcs', paper: '', skipped: new Set()};
+  conf: {}, notes: {}, reports: null, cache: {}, filter: {}, page: 0, sel: new Set(), picking: false, more: false, sub: false, exam: 'bcs', paper: '', skipped: new Set()};
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -122,7 +122,8 @@ async function publish() {
   const pending = await readJson(CFG.data, 'pending.json', {edits: {}, papers: {}});
   S.pending = pending;
   const ids = new Set([...Object.values(pending.edits).map((e) => e.paper), ...Object.keys(pending.papers)]);
-  if (!ids.size) return;
+  const appDirty = appCount() > 0;
+  if (!ids.size && !appDirty) return;
   const fresh = await readJson(CFG.data, 'index.json');
   S.papers = fresh.papers; S.rows = fresh.rows;
   const files = {}, rows = new Map(S.rows.map((r) => [r[R.id], r])), papers = new Map(S.papers.map((p) => [p.id, p])), log = [];
@@ -144,24 +145,44 @@ async function publish() {
     files[paperPath(paper)] = JSON.stringify({paper, questions}, null, 1) + '\n';
     S.cache[pid] = {paper, questions};
   }
+  /* The app settings and chapter notes, when any of them changed. */
+  let settings = null;
+  const appFiles = {};
+  if (appDirty) {
+    const published = await readJson(CFG.data, 'config.json', {});
+    const conf = mergeConf(published, pending), notes = mergeNotes(await readJson(CFG.data, 'notes.json', {}), pending.notes);
+    /* A paper brought back must travel to the phones again: they no longer have its questions. */
+    for (const pid of (published.removedPapers || []).filter((id) => !conf.removedPapers.includes(id))) {
+      if (ids.has(pid) || !paperMeta(pid)) continue;
+      delete S.cache[pid];
+      const data = clone(await loadPaper(pid));
+      if (data.questions.length) files[paperPath(data.paper)] = JSON.stringify(data, null, 1) + '\n';
+    }
+    appFiles['config.json'] = JSON.stringify(conf, null, 1) + '\n';
+    appFiles['notes.json'] = JSON.stringify(notes, null, 1) + '\n';
+    settings = {conf, notes};
+  }
   const history = [...log, ...await readJson(CFG.data, 'history.json', [])].slice(0, 2000);
   const index = {papers: [...papers.values()], rows: [...rows.values()]};
   /* Public repo first: if it fails, the changes are still waiting in the panel. */
-  await commit(CFG.pub, files, `অ্যাডমিন প্যানেল থেকে ${log.length}টি বদল`);
-  await commit(CFG.data, {...files, 'index.json': JSON.stringify(index), 'history.json': JSON.stringify(history)}, `প্রকাশ: ${log.length}টি বদল`);
+  await commit(CFG.pub, {...files, ...appFiles}, `অ্যাডমিন প্যানেল থেকে ${log.length}টি বদল`);
+  await commit(CFG.data, {...files, ...appFiles, 'index.json': JSON.stringify(index), 'history.json': JSON.stringify(history)}, `প্রকাশ: ${log.length}টি বদল`);
   S.papers = index.papers; S.rows = index.rows; S.history = history;
+  if (settings) { S.conf = settings.conf; S.notes = settings.notes; }
   /* Only what was published leaves the waiting list; anything saved meanwhile stays. */
-  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   await changePending((p) => {
     for (const [id, e] of Object.entries(pending.edits)) if (same(p.edits[id], e)) delete p.edits[id];
     for (const [id, m] of Object.entries(pending.papers)) if (same(p.papers[id], m)) delete p.papers[id];
+    for (const part of ['config', 'remove', 'notes']) {
+      for (const [k, v] of Object.entries(pending[part] || {})) if (p[part] && same(p[part][k], v)) delete p[part][k];
+    }
   }, 'অ্যাডমিন: প্রকাশিত বদল সরানো');
   await buildPack();
 }
 const buildPack = () => gh(CFG.pub, '/actions/workflows/publish.yml/dispatches', {method: 'POST', body: {ref: CFG.branch}});
 
 /* ---------- screens ---------- */
-const TABS = [['dash', 'সারাংশ'], ['list', 'প্রশ্ন'], ['verify', 'যাচাই'], ['publish', 'প্রকাশ'], ['history', 'ইতিহাস']];
+const TABS = [['dash', 'সারাংশ'], ['list', 'প্রশ্ন'], ['verify', 'যাচাই'], ['app', 'অ্যাপ'], ['publish', 'প্রকাশ'], ['history', 'ইতিহাস']];
 const icon = (d) => `<svg viewBox="0 0 24 24">${d}</svg>`;
 const ICONS = {
   list: icon('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'),
@@ -170,13 +191,14 @@ const ICONS = {
   dash: icon('<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>'),
   history: icon('<path d="M3 12a9 9 0 1 0 3-6.700L3 8M3 3v5h5M12 7v5l3 2"/>'),
   plus: icon('<path d="M12 5v14M5 12h14"/>'),
+  app: icon('<path d="M7 3h10v18H7zM11 18h2"/>'),
 };
 const route = () =>
  location.hash.slice(1).split('/').map(decodeURIComponent);
 const go = (h) => { if (location.hash === '#' + h) render(); else location.hash = h; };
 function drawNav() {
   const nav = $('nav'); if (!nav) return;
-  const at = route()[0] || 'list', n = Object.keys(S.pending.edits).length;
+  const at = route()[0] || 'list', n = Object.keys(S.pending.edits).length + appCount();
   const tab = TABS.some(([k]) => k === at) ? at : 'list';
   const item = (act, v, t) => `<a data-act="${act}" data-v="${v}">${t}</a>`;
   /* The question pages: a submenu under "প্রশ্ন" on a computer, part of the ⋯ menu on a phone. */
@@ -273,9 +295,9 @@ function papersScreen() {
   return head('প্রশ্নপত্র', '<button data-act="newpaper">+ নতুন প্রশ্নপত্র</button>') +
     `<div class="row" style="margin-bottom:12px">${Object.entries(EXAMS).map(([k, t]) => `<a class="pill ${S.exam === k ? 'sel b' : ''}" data-act="exam" data-v="${k}">${t} ${bn(allPapers().filter((x) => x.exam === k).length)}</a>`).join('')}</div>
     <div class="side"><div class="card list" style="max-height:75vh;overflow:auto">${list.map((x) => `<a class="line" data-act="paper" data-v="${esc(x.id)}" style="${x.id === S.paper ? 'background:var(--sc)' : ''}"><div class="grow"><b>${esc(x.title)}</b>
-      <div class="mut">${bn(x.year)}${x.set ? ' · ' + esc(SETS[x.set] || x.set) : ''}</div></div></a>`).join('')}</div>
-    <div>${p ? `<div class="card"><div class="pad row"><div class="grow"><b class="q big">${esc(p.title)}</b><div class="mut">${num(rows.length)}টি প্রশ্ন</div></div>
-      <button class="o" data-act="renpaper">নাম ও বছর বদলান</button><button data-act="addto">+ প্রশ্ন যোগ</button></div>
+      <div class="mut">${bn(x.year)}${x.set ? ' · ' + esc(SETS[x.set] || x.set) : ''}</div></div>${isRemoved(x.id) ? '<span class="pill r">সরানো</span>' : ''}</a>`).join('')}</div>
+    <div>${p ? `<div class="card"><div class="pad row ph"><div class="grow"><b class="q big">${esc(p.title)}</b><div class="mut">${num(rows.length)}টি প্রশ্ন</div></div>
+      ${isRemoved(p.id) ? `<button class="o" data-act="restorepaper" data-v="${esc(p.id)}">ফোনে ফিরিয়ে দিন</button>` : `<button class="o red" data-act="removepaper" data-v="${esc(p.id)}">ফোন থেকে সরান</button>`}<button class="o" data-act="renpaper">নাম ও বছর বদলান</button><button data-act="addto">+ প্রশ্ন যোগ</button></div>
       ${rows.map((r) => { const h = r[R.subject] !== subject ? `<div class="line head"><b>${esc(subjectTitle(subject = r[R.subject]))}</b></div>` : '';
         return `${h}<div class="line"><b class="mut">${bn(r[R.order])}</b><div class="grow"><div class="q">${esc(r[R.stem])}</div><div class="ok">✓ ${esc(r[R.answer])}</div></div><div>${pills(r)}</div><button class="o" data-act="edit" data-v="${esc(r[R.id])}">সম্পাদনা</button></div>`; }).join('')}</div>` : ''}</div></div>`;
 }
@@ -396,10 +418,10 @@ function diff(c) {
 }
 const changeLine = (id, c, button, note) => `<div class="line"><div class="grow"><div class="q">${esc((c.after || c.before).stem)}</div>${diff(c)}<div class="mut">${when(c.at)}${note || ''}</div></div>${button}</div>`;
 function publishScreen() {
-  const edits = Object.entries(S.pending.edits), n = edits.length, np = Object.keys(S.pending.papers).length;
-  return `<div class="narrow"><div class="card pad row"><div class="grow"><h1>${n || np ? `${bn(n)}টি বদল তৈরি` : 'সব প্রকাশ করা আছে'}</h1>
-      <div class="mut">প্রকাশ করলে ব্যবহারকারীর অ্যাপে যাবে (Wi-Fi পেলে, দিনে একবার)</div></div><button data-act="publish" ${n || np ? '' : 'disabled'}>প্রকাশ করুন</button></div>
-    ${n || np ? `<div class="card">${edits.map(([id, c]) => changeLine(id, c, `<button class="o" data-act="drop" data-v="${esc(id)}">ফেরত নিন</button>`)).join('')}
+  const edits = Object.entries(S.pending.edits), n = edits.length, np = Object.keys(S.pending.papers).length, na = appCount();
+  return `<div class="narrow"><div class="card pad row"><div class="grow"><h1>${n || np || na ? `${bn(n + na)}টি বদল তৈরি` : 'সব প্রকাশ করা আছে'}</h1>
+      <div class="mut">প্রকাশ করলে ব্যবহারকারীর অ্যাপে যাবে (Wi-Fi পেলে, দিনে একবার)</div></div><button data-act="publish" ${n || np || na ? '' : 'disabled'}>প্রকাশ করুন</button></div>
+    ${n || np || na ? `<div class="card">${appChanges()}${edits.map(([id, c]) => changeLine(id, c, `<button class="o" data-act="drop" data-v="${esc(id)}">ফেরত নিন</button>`)).join('')}
     ${Object.values(S.pending.papers).map((p) => `<div class="line"><div class="grow">প্রশ্নপত্র: <b>${esc(p.title)}</b></div></div>`).join('')}</div>` : ''}
     ${S.history.length ? `<div class="lb">আগে প্রকাশিত</div><div class="card">${S.history.slice(0, 5).map((c, i) => changeLine(c.id, c, `<button class="o" data-act="undo" data-v="${i}">আগেরটায় ফেরান</button>`)).join('')}
     <a class="line" data-act="page" data-v="history"><div class="grow">পুরো ইতিহাস</div><span class="arrow">›</span></a></div>` : ''}</div>`;
@@ -501,6 +523,8 @@ async function start() {
     if (index) { S.papers = index.papers; S.rows = index.rows; }
     S.pending = await readJson(CFG.data, 'pending.json', {edits: {}, papers: {}});
     S.history = await readJson(CFG.data, 'history.json', []);
+    S.conf = await readJson(CFG.data, 'config.json', {});
+    S.notes = await readJson(CFG.data, 'notes.json', {});
     await syncExcel();
     $('#app').innerHTML = '<nav></nav><main></main>';
     await render();
@@ -522,6 +546,7 @@ async function render() {
   else if (at === 'verify') html = await verifyScreen();
   else if (at === 'publish') html = publishScreen();
   else if (at === 'history') html = historyScreen();
+  else if (at === 'app') html = appScreen(a, b);
   else if (at === 'newpaper') html = newPaperForm(a && paperMeta(a));
   else if (at === 'pick') html = pickPaper();
   else html = list();
@@ -589,6 +614,7 @@ const ACT = {
   },
   excel() { closeMenu(); const i = document.createElement('input'); i.type = 'file'; i.accept = '.xlsx'; i.onchange = () => run(() => uploadExcel(i.files[0])); i.click(); },
 };
+Object.assign(ACT, APP_ACT);
 const closeMenu = () => $('#menu')?.classList.remove('open');
 let busy = false;
 async function run(fn) {

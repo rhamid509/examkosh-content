@@ -1,7 +1,8 @@
 # Upload a filled spreadsheet into inbox/ and this runs by itself: it checks the questions, saves the paper in papers/,
 # builds a signed pack of every added paper and publishes it as the latest release. Phones pick it up within a day.
 # If something is wrong, nothing is published and an issue lists every problem in Bangla.
-# "Run workflow" on the Actions tab rebuilds and republishes the pack from papers/ without a new upload.
+# "Run workflow" on the Actions tab (the admin panel presses it) rebuilds and republishes the pack from papers/, config.json
+# and notes.json without a new upload.
 name: প্রশ্নপত্র প্রকাশ
 
 on:
@@ -57,7 +58,7 @@ jobs:
         run: |
           if [ -z "$PACK_SIGNING_KEY" ]; then echo "PACK_SIGNING_KEY secret is missing"; exit 1; fi
           # Nothing added yet: there is nothing to publish (an empty pack would only bump the version).
-          if ! ls papers/*/*.json >/dev/null 2>&1; then echo "no papers yet"; exit 0; fi
+          if ! ls papers/*/*.json config.json notes.json 2>/dev/null | grep -q .; then echo "nothing to publish yet"; exit 0; fi
           printf '%s\n' "$PACK_SIGNING_KEY" > "$RUNNER_TEMP/key.pem"
           last=$(gh release list --limit 200 --json tagName --jq '[.[].tagName | select(startswith("pack-")) | ltrimstr("pack-") | tonumber] | max // 0')
           next=$((last + 1))
